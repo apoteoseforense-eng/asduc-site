@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASDUC Goiânia</title>
+<meta name="claude:search" content="Site de uma associação de educadores sociais, em português, com cara de cartaz: títulos condensados em preto, o selo da associação ao centro de um halo de seis cores. Traz reivindicações, quem somos, comparação salarial com tabelas reais, adicional de titulação, requerimentos, documentos, notícias completas, conselho fiscal e contato com QR code do WhatsApp.">
+<meta name="description" content="ASDUC, Associação dos Educadores Sociais de Goiânia. Representação, informação e apoio aos educadores sociais do município. Filie-se.">
+<meta property="og:title" content="ASDUC, Associação dos Educadores Sociais de Goiânia">
+<meta property="og:description" content="Valorizar quem cuida. Representação, informação e apoio aos educadores sociais de Goiânia.">
+<meta property="og:image" content="https://www.asduc.com.br/img/selo-asduc.png">
+<meta property="og:url" content="https://www.asduc.com.br/">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--ink:#000;--paper:#ffffff;--mute:#5b5b5b;--line:#e3e3e3;--warm:#f3f3f3;
+--purple:#7b3f98;--red:#d62839;--yellow:#f4b400;--blue:#1f3c88;--green:#2a9d4b;--orange:#e8692b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0 0 .45em;letter-spacing:.005em}
+h1{font-size:clamp(46px,7.4vw,104px)}
+h2{font-size:clamp(36px,4.8vw,64px)}
+h3{font-size:20px;line-height:1.25;margin:0 0 .4em}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding:clamp(48px,7vw,112px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,21px)}
+.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.six{display:flex;height:8px}
+.six i{flex:1}
+.six i:nth-child(1){background:var(--purple)}.six i:nth-child(2){background:var(--red)}.six i:nth-child(3){background:var(--yellow)}.six i:nth-child(4){background:var(--blue)}.six i:nth-child(5){background:var(--green)}.six i:nth-child(6){background:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);font-size:17px;}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.wa:hover{background:#1fb457;color:#0b2914}
+.btn.wa{background:#25d366;border-color:#25d366;color:#0b2914}
+.btn svg{width:20px;height:20px;flex:none}
+header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:76px;padding:0 max(5vw,16px);max-width:1340px;margin:0 auto;position:relative}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px}
+.brand b{font:400 28px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.brand small{display:block;font-size:13px;color:var(--mute);line-height:1.2;margin-top:2px}
+nav.top{margin-left:auto;display:flex;align-items:center;gap:2px}
+nav.top a{text-decoration:none;font-weight:600;padding:10px 10px;border-radius:8px;font-size:16px;white-space:nowrap}
+nav.top a:hover{background:var(--warm)}
+nav.top .btn{margin-left:10px;min-height:46px;padding:0 20px;color:#fff}
+nav.top .btn:hover{background:var(--ink)}
+#menu{display:none;margin-left:auto;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;font:700 16px "Instrument Sans",sans-serif;cursor:pointer;color:var(--ink)}
+@media(max-width:1180px){
+ #menu{display:block}
+ nav.top{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 22px;border-bottom:1px solid var(--line);margin:0}
+ nav.top.open{display:flex}
+ nav.top a{padding:15px 4px;border-bottom:1px solid var(--line);border-radius:0}
+ nav.top .btn{margin:14px 0 0;border-radius:999px}
+}
+@media(max-width:420px){.brand small{display:none}}
+.hero{padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(40px,6vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kicker{font-weight:700;font-size:16px;display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.kicker span{display:inline-block;width:34px;height:3px;background:var(--red);flex:none}
+.hero h1 em{font-style:normal;display:block;color:var(--red)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.halo{position:relative;aspect-ratio:1;width:min(100%,520px);justify-self:center}
+.halo svg{position:absolute;inset:0;width:100%;height:100%}
+.halo img{position:absolute;left:17%;top:17%;width:66%;height:66%;border-radius:50%;background:#fff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.halo{width:min(86%,420px);order:-1}}
+.nums{background:var(--ink);color:#fff;padding:clamp(40px,5vw,72px) max(5vw,16px)}
+.nums .wrap{display:block}
+.dem{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);counter-reset:d}
+.dem li{border-top:10px solid var(--c);padding-top:18px;color:#d0d0d0;font-size:17px}
+.dem b{display:block;color:#fff;font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin-bottom:10px}
+@media(max-width:760px){.dem{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.vals{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.vals li{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:14px 1fr;gap:18px}
+.vals li::before{content:"";width:14px;height:14px;border-radius:50%;margin-top:6px;background:var(--c)}
+.vals p{margin:0;color:var(--mute)}
+.objs{list-style:none;padding:0;margin:clamp(40px,5vw,72px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.objs li{padding-top:16px;border-top:2px solid var(--ink);position:relative}
+.objs li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.objs p{margin:0;font-size:15.5px;color:#3d3d3d}
+@media(max-width:1100px){.objs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.objs{grid-template-columns:1fr}}
+.pauta{background:var(--warm)}
+.cmp{display:grid;gap:22px;margin:28px 0 10px}
+.cmp .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-weight:600;margin-bottom:8px}
+.cmp .lbl b{font:400 30px/1 Anton,Impact,sans-serif}
+.track{height:46px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:9px}
+details.tab{margin-top:28px;background:#fff;border-radius:16px;border:1px solid var(--line)}
+details.tab summary{cursor:pointer;padding:18px 22px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.tab summary::-webkit-details-marker{display:none}
+details.tab summary::after{content:"+";font-size:24px;line-height:1}
+details.tab[open] summary::after{content:"−"}
+.tabin{padding:0 22px 22px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+th{background:var(--warm);text-align:center}
+td:first-child{text-align:center;font-weight:700}
+td.hl{background:var(--yellow);font-weight:700}
+td.hl2{background:var(--red);color:#fff;font-weight:700}
+caption{caption-side:top;text-align:left;font-weight:700;padding:16px 0 8px}
+.steps{display:grid;gap:14px;margin:26px 0}
+.step{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.step b{font:400 44px/1 Anton,Impact,sans-serif}
+.step .track{height:auto;min-height:56px;display:flex}
+.step .fill{height:auto;display:flex;align-items:center;padding:8px 16px;color:#fff;font-weight:600;font-size:15px;line-height:1.3}
+@media(max-width:560px){.step{grid-template-columns:70px 1fr}.step b{font-size:34px}.step .fill{min-width:100%!important}}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rules li{padding-left:28px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:3px;background:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);margin-top:28px;border-top:2px solid var(--ink)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:16px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.row::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);margin-top:4px}
+.row h3{margin:0 0 4px}.row p{margin:0;color:var(--mute);font-size:16px}
+a.row:hover h3{text-decoration:underline}
+.docs .grid{border-color:#fff}.docs .row{border-color:#333}.docs .row p{color:#bdbdbd}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:border-color .15s,transform .15s}
+
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card .n{font:400 40px/1 Anton,Impact,sans-serif;color:var(--c)}
+.card .go{margin-top:auto;padding-top:12px;font-weight:700}
+.docs{background:var(--ink);color:#fff}
+.docs .card{background:#1f1f1f;border-color:#333;color:#fff}
+.docs a.card:hover{border-color:var(--yellow)}
+.docs .mute{color:#c9c9c9}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:13px}
+.people{display:grid;gap:18px}
+.person{border-left:8px solid var(--c);background:var(--warm);border-radius:0 20px 20px 0;padding:22px 24px}
+.person b{display:block;font-size:20px;line-height:1.25}
+.person span{color:var(--mute)}
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px;align-items:start}
+@media(max-width:820px){.news{grid-template-columns:1fr}}
+.post{background:#fff;border-radius:6px;overflow:hidden}
+.post summary{list-style:none;cursor:pointer;padding:24px;display:grid;gap:8px;border-left:8px solid var(--c)}
+.post summary::-webkit-details-marker{display:none}
+.post time{font-weight:700;font-size:14px;color:var(--mute)}
+.post h3{font-size:22px;margin:0}
+.post summary p{margin:0;color:var(--mute)}
+.post .more{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.post[open] .more{display:none}
+.post .body{padding:0 24px 24px 32px}
+.post .body h4{font-size:17px;margin:1.4em 0 .4em}
+.post .body ul{padding-left:20px;margin:0 0 1em}
+.post .body li{margin-bottom:.4em}
+.forms{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.contact{background:var(--yellow)}
+.contact .wrap.two{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}
+@media(max-width:860px){.contact .wrap.two{grid-template-columns:1fr}}
+.chan{list-style:none;padding:0;margin:24px 0 0;border-top:2px solid var(--ink)}
+.chan a{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid #0003;text-decoration:none;font-weight:700;font-size:clamp(18px,2vw,22px)}
+.chan a span{font-weight:400;font-size:16px;align-self:center}
+.chan a:hover{text-decoration:underline}
+.qr{background:#fff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 50px -24px #0006;width:100%;max-width:340px;justify-self:center}
+.qr img{width:100%;max-width:240px;margin:0 auto 10px;image-rendering:pixelated}
+.qr p{margin:0 auto;font-weight:600}
+.anivtop{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cal{margin-top:24px;background:#fff;border-radius:14px;overflow:hidden}
+.cal iframe{display:block;width:100%;height:min(600px,80vh);border:0}
+.aniv{background:var(--purple);color:#fff;border-radius:24px;padding:28px 32px;margin-top:clamp(40px,5vw,64px)}
+.aniv h3{font:400 34px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 6px}
+.aniv p{margin:0}
+.aniv .btn{background:#fff;border-color:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#fff}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:start}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr}}
+footer img{width:88px;height:88px}
+footer p{margin:0 0 6px;color:#cfcfcf;font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;max-width:420px}
+footer nav a{text-decoration:none;color:#fff;padding:6px 0}
+footer nav a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+ <div class="bar">
+  <a class="brand" href="#inicio"><img src="img/selo-180.png" alt="" width="52" height="52"><span><b>ASDUC</b><small>Educadores Sociais de Goiânia</small></span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="top" id="nav" aria-label="Principal">
+   <a href="#quem-somos">Quem somos</a>
+   <a href="#pautas">Nossas pautas</a>
+   <a href="#requerimentos">Requerimentos</a>
+   <a href="#documentos">Documentos</a>
+   <a href="#noticias">Notícias</a>
+   <a href="#contato">Contato</a>
+   <a href="#aniversarios">Aniversários</a>
+   <a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="band hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <h1>Valorizar<br> quem cuida<br> de Goiânia</h1>
+   <p class="lead">A ASDUC, Associação dos Educadores Sociais de Goiânia, é uma organização sem fins lucrativos que une e fortalece a categoria. Representamos você junto à Prefeitura e lutamos por remuneração digna.</p>
+   <div class="acts">
+    <a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Quero me filiar</a>
+    <a class="btn wa" href="https://wa.me/556299298646"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Falar no WhatsApp</a>
+   </div>
+  </div>
+  <div class="halo">
+   <svg viewBox="0 0 200 200" aria-hidden="true" id="arcs"></svg>
+   <img src="img/selo-asduc.png" alt="Selo da ASDUC: duas mãos protegendo seis pessoas coloridas, com o texto Associação dos Educadores Sociais, Goiânia GO" width="520" height="520">
+  </div>
+ </div>
+</section>
+
+<section class="nums" aria-labelledby="reiv">
+ <div class="wrap">
+  <h2 id="reiv">O que reivindicamos</h2>
+  <ol class="dem">
+   <li style="--c:var(--yellow)"><b>Rever a tabela de 30 horas.</b> No topo da carreira, o servidor administrativo de 40h recebe R$ 6.397,31; o Educador Social, R$ 2.609,55.</li>
+   <li style="--c:var(--red)"><b>Vale-alimentação para os Educadores Sociais.</b> Os R$ 400 pagos aos níveis V e VI não chegam à nossa categoria.</li>
+   <li style="--c:var(--green)"><b>Reconhecer quem estuda.</b> O Adicional de Titulação pode somar até 40% ao vencimento, e a ASDUC orienta cada pedido.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="quem-somos">
+ <div class="wrap">
+  <div class="two">
+   <div>
+    <h2>Quem somos</h2>
+    <p class="lead">A ASDUC é uma organização de caráter social, sem fins lucrativos, fundada para unir e fortalecer a categoria de Educadores Sociais em Goiânia.</p>
+    <p>Nossa missão é promover o aprimoramento contínuo dos Educadores Sociais, proporcionar-lhes representatividade e apoio em suas demandas, além de fomentar a integração e o respeito aos valores éticos e sociais da profissão e da comunidade.</p>
+   </div>
+   <ul class="vals">
+    <li style="--c:var(--red)"><div><h3>Compromisso social</h3><p>Nossa atuação é norteada pelo compromisso com a transformação social e a promoção da igualdade de oportunidades.</p></div></li>
+    <li style="--c:var(--blue)"><div><h3>Transparência e responsabilidade</h3><p>Gestão transparente e responsável dos recursos, com todas as atividades conduzidas de forma ética e sustentável.</p></div></li>
+    <li style="--c:var(--green)"><div><h3>Colaboração e cooperação</h3><p>Acreditamos na união de esforços para alcançar resultados em prol da categoria e da comunidade.</p></div></li>
+   </ul>
+  </div>
+  <ul class="objs" id="objs"></ul>
+ </div>
+</section>
+
+<section class="band pauta" id="pautas">
+ <div class="wrap two">
+  <div>
+   <h2>Mesma letra, menos da metade do salário</h2>
+   <p>Os Educadores Sociais estão vinculados à tabela de 30 horas da Lei nº 357/2022, consideravelmente defasada em relação à tabela de 40 horas dos demais servidores administrativos. Essa disparidade não reflete a importância e a complexidade do nosso trabalho.</p>
+   <div class="cmp">
+    <div><div class="lbl"><span>Servidor administrativo, letra J, nível VI, 40h</span><b>R$ 6.397,31</b></div><div class="track"><div class="fill" style="width:100%;background:var(--ink)"></div></div></div>
+    <div><div class="lbl"><span>Educador Social, letra J, nível IV, 30h</span><b>R$ 2.609,55</b></div><div class="track"><div class="fill" style="width:40.8%;background:var(--red)"></div></div></div>
+   </div>
+   <p class="mute" style="font-size:15px">Tabela de vencimentos de janeiro de 2024. O vale-alimentação de R$ 400 é pago só aos níveis V e VI, de 8 horas diárias.</p>
+   <details class="tab">
+    <summary>Ver as tabelas completas</summary>
+    <div class="tabin">
+     <div class="scroll"><table id="t30"><caption>Carga horária: 30 horas semanais / 135 horas mensais (Educadores Sociais)</caption></table></div>
+     <div class="scroll"><table id="t40"><caption>Carga horária: 40 horas semanais / 180 horas mensais</caption></table></div>
+    </div>
+   </details>
+  </div>
+  <div>
+   <h2>Até 40% a mais com sua formação</h2>
+   <p>O Adicional de Titulação, Formação e Aperfeiçoamento (Lei Municipal nº 9.129/2011, arts. 23 a 26, e Decreto nº 1.104/2012) premia quem estuda:</p>
+   <div class="steps" id="steps"></div>
+   <ul class="rules">
+    <li>Os percentuais não são cumulativos: o maior exclui o menor.</li>
+    <li>Só contam cursos feitos após o ingresso no cargo, exceto graduação e especialização na área.</li>
+    <li>Certificados devem ter carga horária, nome, data e conteúdo programático.</li>
+    <li>Servidores em estágio probatório não têm direito ao adicional.</li>
+    <li>O adicional vale a partir da data do requerimento.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="requerimentos">
+ <div class="wrap">
+  <h2>Requerimentos</h2>
+  <p class="lead">Informações e orientações para os principais procedimentos administrativos na Secretaria Municipal de Desenvolvimento Humano e Social (SEDHS).</p>
+  <div class="grid" id="reqs"></div>
+  <p style="margin-top:28px">Precisa de ajuda com algum pedido? <a href="#contato"><b>Fale com a ASDUC</b></a> e orientamos você no passo a passo.</p>
+ </div>
+</section>
+
+<section class="band docs" id="documentos">
+ <div class="wrap">
+  <h2>Documentos</h2>
+  <p class="lead mute">Leis, portarias e manuais que todo Educador Social deve ter à mão.</p>
+  <div class="grid" id="docs"></div>
+ </div>
+</section>
+
+<section class="band" id="conselho">
+ <div class="wrap two">
+  <div>
+   <h2>Conselho Fiscal</h2>
+   <p>O Conselho Fiscal monitora as atividades financeiras da ASDUC para garantir que sigam as regras e os princípios éticos, sugere melhorias para a eficiência e a sustentabilidade financeira e compartilha as informações com os associados, junto com a diretoria.</p>
+  </div>
+  <div class="people" id="people"></div>
+ </div>
+</section>
+
+<section class="band pauta" id="noticias">
+ <div class="wrap">
+  <h2>Notícias e orientações</h2>
+  <p class="lead">Toque em uma notícia para ler o texto completo.</p>
+  <div class="news" id="news"></div>
+  <div class="forms">
+   <b>Pesquisas com a categoria:</b>
+   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKy2tHKpxP8BXjG_IiY4vyHhrXHXAwwhVue3jSK_2-4VPyQ/viewform">Tabela de 40 horas</a>
+   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfB__c70Emqna_yhYUi4PiddZI7FP0pDLa9RcYEhpz-OKT5NA/viewform">Plano de saúde</a>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contato">
+ <div class="wrap two">
+  <div>
+   <h2>Fale com a ASDUC</h2>
+   <p class="lead">Dúvidas sobre requerimentos, adicionais ou filiação? Nossa equipe está à disposição.</p>
+   <ul class="chan">
+    <li><a href="https://wa.me/556299298646">WhatsApp <span>(62) 9929-8646</span></a></li>
+    <li><a href="mailto:asducgo@gmail.com">E-mail <span>asducgo@gmail.com</span></a></li>
+    <li><a href="https://www.instagram.com/asducgo/">Instagram <span>@asducgo</span></a></li>
+    <li><a href="https://www.youtube.com/@ASDUCGO">YouTube <span>@ASDUCGO</span></a></li>
+    <li><a href="https://twitter.com/asducgo">X (Twitter) <span>@ASDUCGO</span></a></li>
+    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScSZRp5E0ERW7uVpFB8hJeJoBftS59C3axbeflgiN4HaiA5uA/viewform">Formulário de contato <span>responda online</span></a></li>
+   </ul>
+  </div>
+  <div class="qr">
+   <img src="img/qr-whatsapp.png" alt="QR code para abrir conversa com a ASDUC no WhatsApp" width="240" height="240">
+   <p>Aponte a câmera e fale com a gente no WhatsApp</p>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="aniv" id="aniversarios">
+   <div class="anivtop"><div><h3>Aniversariantes</h3><p>Os aniversários dos associados ficam no calendário da ASDUC. Mande um abraço!</p></div>
+   <a class="btn" href="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;bgcolor=%23ffffff&amp;ctz=America%2FSao_Paulo&amp;src=YXNkdWNnb0BnbWFpbC5jb20&amp;src=YWRkcmVzc2Jvb2sjY29udGFjdHNAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23039BE5&amp;color=%2333B679">Abrir em tela cheia</a></div>
+   <div class="cal"><iframe src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;bgcolor=%23ffffff&amp;ctz=America%2FSao_Paulo&amp;src=YXNkdWNnb0BnbWFpbC5jb20&amp;src=YWRkcmVzc2Jvb2sjY29udGFjdHNAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23039BE5&amp;color=%2333B679&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTabs=1&amp;showCalendars=0" title="Calendário de aniversariantes da ASDUC" loading="lazy"></iframe></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <img src="img/selo-180.png" alt="" width="88" height="88">
+  <div>
+   <p style="color:#fff;font-weight:700;font-size:17px">ASDUC, Associação dos Educadores Sociais de Goiânia</p>
+   <p>asducgo@gmail.com<br>WhatsApp (62) 9929-8646</p>
+   <p>Juntos, podemos fazer a diferença.</p>
+  </div>
+  <nav aria-label="Rodapé">
+   <a href="#quem-somos">Quem somos</a><a href="#pautas">Pautas</a><a href="#requerimentos">Requerimentos</a><a href="#documentos">Documentos</a><a href="#conselho">Conselho Fiscal</a><a href="#noticias">Notícias</a><a href="#contato">Contato</a>
+  </nav>
+ </div>
+</footer>
+<div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<script src="noticias.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=['purple','red','yellow','blue','green','orange'];
+const $=id=>document.getElementById(id);
+
+$('arcs').innerHTML=C.map((c,i)=>{const a0=(i*60-90+4)*Math.PI/180,a1=((i+1)*60-90-4)*Math.PI/180,r=90;
+ const p=a=>[100+r*Math.cos(a),100+r*Math.sin(a)].map(v=>v.toFixed(2)).join(' ');
+ return `<path d="M ${p(a0)} A ${r} ${r} 0 0 1 ${p(a1)}" stroke="var(--${c})" stroke-width="14" fill="none" stroke-linecap="round"/>`}).join('');
+
+const objs=[
+ ['Fortalecimento profissional','Ações que incentivem o aprendizado contínuo, a troca de conhecimentos e a capacitação.'],
+ ['Defesa da categoria','Representação junto ao Poder Público Municipal, pelo respeito aos direitos trabalhistas e funcionais.'],
+ ['Interação e debates','Espaços de discussão que contribuem para políticas públicas mais efetivas.'],
+ ['Atuação social','Projetos que levam educação e assistência social a quem está em situação de vulnerabilidade.'],
+ ['Parcerias e intercâmbio','Troca de boas práticas com associações de profissionais de todo o país.']
+];
+$('objs').innerHTML=objs.map(([t,d],i)=>`<li style="--c:var(--${C[i]})"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('');
+
+const L='ABCDEFGHIJ'.split('');
+const t30={I:'1.400,00 1.442,00 1.485,00 1.529,82 1.575,71 1.622,98 1.671,67 1.721,82 1.773,47 1.826,67',II:'1.600,00 1.648,00 1.697,44 1.748,36 1.800,81 1.854,83 1.910,47 1.967,78 2.026,81 2.087,61',III:'1.800,00 1.854,00 1.909,62 1.966,91 2.025,92 2.086,69 2.149,29 2.213,77 2.280,19 2.348,59',IV:'2.000,00 2.060,00 2.121,80 2.185,45 2.251,02 2.318,55 2.388,10 2.459,75 2.533,54 2.609,55'};
+const t40={V:'3.064,38 3.156,31 3.251,00 3.348,53 3.448,99 3.552,46 3.659,03 3.768,80 3.881,86 3.998,32',VI:'4.903,01 5.050,10 5.201,60 5.357,65 5.518,38 5.683,93 5.854,45 6.030,08 6.210,98 6.397,31'};
+const tb=(el,t,hl,cls)=>{el.insertAdjacentHTML('beforeend',`<thead><tr><th>Nível</th>${L.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${Object.entries(t).map(([n,v])=>`<tr><td>${n}</td>${v.split(' ').map((x,j)=>`<td${n==hl&&j==9?` class="${cls}"`:''}>${x}</td>`).join('')}</tr>`).join('')}</tbody>`)};
+tb($('t30'),t30,'IV','hl2');tb($('t40'),t40,'VI','hl');
+
+const steps=[[20,'920 horas de cursos de aperfeiçoamento ou graduação, no último nível da carreira','blue'],[25,'1.200 horas/aula de aperfeiçoamento ou especialização, com 2 anos no último nível','green'],[30,'Mestrado na área de atribuição do cargo','orange'],[40,'Doutorado na área de atribuição do cargo','red']];
+$('steps').innerHTML=steps.map(([p,t,c])=>`<div class="step"><b>${p}%</b><div class="track"><div class="fill" style="width:${p/40*100}%;min-width:62%;background:var(--${c})">${esc(t)}</div></div></div>`).join('');
+
+const reqs=[
+ ['Agendamento de férias','Prazos, procedimentos e documentação necessária para agendar suas férias.'],
+ ['Homologação de atestado médico','Requisitos e procedimentos para homologar afastamentos por motivo de saúde.'],
+ ['Entrega de frequência','Orientações para o registro preciso e pontual da sua frequência de trabalho.'],
+ ['Avaliação do estágio probatório','Critérios de avaliação, etapas do processo e orientações para uma avaliação justa.'],
+ ['Atualização cadastral','Mantenha seus dados pessoais e de contato atualizados junto à ASDUC.'],
+ ['Suporte e contato','Dúvidas em algum procedimento? Nossa equipe ajuda você de forma ágil.']
+];
+$('reqs').innerHTML=reqs.map(([t,d],i)=>`<div class="row" style="--c:var(--${C[i]})"><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('');
+
+const D='https://drive.google.com/file/d/';
+const docs=[
+ ['Regimento Interno da SEDHS','1444g4EfAiDjxXHHIjVFtERE2krrWxZYe'],
+ ['Portaria de Regulamentação de Horários dos Servidores da SEDHS','1lHAxZSa6ah-nqOd_aGfwhRGTQ8Qo9nCa'],
+ ['Lei de Criação do Cargo de Educador Social no Município de Goiânia','14Kq5M_pSqmuj2Zza4s-Xnpgz4VihJS3L'],
+ ['Resolução nº 09/2014 do CNAS','14JIJ13B71sNHrBzmANGaEH65vg9tqsUC'],
+ ['Estatuto dos Servidores Públicos do Município de Goiânia','13Ra0qENBrJLXR4w0Qpr38Es0vZ5vxjek'],
+ ['Manual de Padronização dos Atos Oficiais (PGM)','15Unvf1f20z4xa263fP0T6ukC_cNq7vcz']
+];
+$('docs').innerHTML=docs.map(([t,id],i)=>`<a class="row" href="${D}${esc(id)}/view" style="--c:var(--${C[i]})"><div><h3>${esc(t)}</h3><p>PDF no Google Drive</p></div></a>`).join('');
+
+const people=[['Bergson Faleiro Miranda','Presidente do Conselho Fiscal','yellow'],['Renata Cardoso Azevedo','1ª Conselheira, Educadora Social','red'],['Evelline Michelle Vieira Costa','2ª Conselheira, Educadora Social','blue']];
+$('people').innerHTML=people.map(([n,r,c])=>`<div class="person" style="--c:var(--${c})"><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join('');
+
+const fmt=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})};
+const body=arr=>{let h='',ul=false;for(const s of arr){if(s.startsWith('- ')){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(s.slice(2))}</li>`}else{if(ul){h+='</ul>';ul=false}h+=s.startsWith('## ')?`<h4>${esc(s.slice(3))}</h4>`:`<p>${esc(s)}</p>`}}return h+(ul?'</ul>':'')};
+$('news').innerHTML=(window.NOTICIAS||[]).map(n=>`<details class="post" style="--c:var(--${n.cor||'blue'})"><summary><time datetime="${esc(n.data)}">${esc(fmt(n.data))}</time><h3>${esc(n.titulo)}</h3><p>${esc(n.resumo)}</p><span class="more">Ler a notícia completa</span></summary><div class="body">${body(n.texto)}${n.link?`<a class="btn dark" href="${esc(n.link[1])}">${esc(n.link[0])}</a>`:''}</div></details>`).join('');
+
+const nav=$('nav'),mb=$('menu');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+}
+</script>
+</body>
+</html>
