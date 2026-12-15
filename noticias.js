@@ -4,6 +4,30 @@
 window.NOTICIAS = [
 {
  data: "2026-12-15",
+ cor: "purple",
+ titulo: "Regulamentação da profissão de educador social está parada no Senado há dois anos",
+ resumo: "O PL 2941/2019 voltou ao Senado em novembro de 2023 e ainda espera um relator na Comissão de Constituição e Justiça.",
+ texto: [
+  "Prezados Educadores Sociais,",
+  "A profissão de educador social ainda não tem uma lei nacional que a regulamente. O projeto que trata disso, o PL nº 2941/2019, está parado no Senado Federal desde novembro de 2023. A ASDUC preparou este resumo para a categoria acompanhar.",
+  "## O caminho do projeto",
+  "- 2015: o projeto nasceu no Senado como PLS nº 328/2015, de autoria do senador Telmário Mota.",
+  "- 2019: aprovado no Senado, seguiu para a Câmara dos Deputados, onde recebeu o número PL 2941/2019.",
+  "- 2023: a Câmara aprovou o projeto com mudanças (um substitutivo) e o devolveu ao Senado em 1º de novembro.",
+  "- 13 de novembro de 2023: o Senado encaminhou o texto às comissões de Constituição e Justiça (CCJ), de Educação e Cultura (CE) e de Assuntos Sociais (CAS).",
+  "- Desde 14 de novembro de 2023: o projeto aguarda a designação de um relator na CCJ, sem nenhum novo andamento.",
+  "## O que o projeto propõe",
+  "Na versão aprovada pela Comissão de Educação da Câmara, o educador social é uma profissão própria, de caráter pedagógico e social, distinta das profissões da educação, da assistência social e da saúde. O texto prevê atuação em programas e projetos ligados a políticas públicas, com prioridade para pessoas em situação de vulnerabilidade social.",
+  "Essa versão também prevê uma regra de transição de até 10 anos, que aceita a formação obtida na prática, no ensino médio ou na graduação, e garante os direitos de quem já está na carreira. O texto final ainda depende de votação no Senado e pode mudar.",
+  "## Por que isso importa para nós",
+  "Uma lei nacional daria à categoria uma definição clara de atribuições e de formação, base importante para as nossas reivindicações por carreira e remuneração justa em Goiânia.",
+  "A ASDUC acompanha a tramitação e vai informar a categoria sobre qualquer novidade. Dúvidas? Fale com a gente pelo WhatsApp (62) 9929-8646.",
+  "Fontes: Senado Federal e Câmara dos Deputados, páginas de tramitação do PL 2941/2019."
+ ],
+ link: ["Acompanhar no Senado", "https://www25.senado.leg.br/web/atividade/materias/-/materia/160814"]
+},
+{
+ data: "2026-12-15",
  cor: "green",
  titulo: "Goiânia anuncia novas vagas de acolhimento para idosos e serviços de inclusão",
  resumo: "SEMASDH abre chamamentos para 70 vagas de acolhimento de idosos e para uma Central de Libras, e regulamenta a carteira do autista.",
