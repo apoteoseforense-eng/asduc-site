@@ -3,6 +3,29 @@
 // Parágrafo que começa com "## " vira subtítulo; com "- " vira item de lista.
 window.NOTICIAS = [
 {
+ data: "2026-12-15",
+ cor: "green",
+ titulo: "Goiânia anuncia novas vagas de acolhimento para idosos e serviços de inclusão",
+ resumo: "Semasdh abre chamamentos para 70 vagas de acolhimento de idosos e para uma Central de Libras, e regulamenta a carteira do autista.",
+ texto: [
+  "Prezados Educadores Sociais,",
+  "No dia 9 de dezembro, a Prefeitura de Goiânia anunciou três medidas na área de assistência social e direitos humanos, coordenadas pela Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos (Semasdh). Elas tocam diretamente a rede de proteção social em que a nossa categoria atua.",
+  "## Acolhimento de idosos",
+  "O Edital de Chamamento Público nº 001/2026 vai selecionar Organizações da Sociedade Civil (OSCs) para ofertar 70 vagas de acolhimento:",
+  "- 60 vagas em Instituições de Longa Permanência para Idosos (ILPIs);",
+  "- 10 vagas em unidades de Casa-Lar;",
+  "- público: idosos em situação de vulnerabilidade, abandono, negligência, violência, situação de rua ou rompimento de vínculos familiares e comunitários;",
+  "- as vagas podem ser contratadas em instituições num raio de até 80 km de Goiânia, com repasse às entidades conforme o número de pessoas atendidas.",
+  "Segundo a Prefeitura, mais de 30 idosos aguardam vaga atualmente.",
+  "## Inclusão de pessoas surdas e autistas",
+  "- Será criada uma Central de Intérpretes de Libras e de Guias-Intérpretes, gerida por uma OSC escolhida por chamamento público, para apoiar pessoas surdas, com deficiência auditiva e surdocegas no acesso aos serviços municipais, inclusive de assistência social.",
+  "- Um decreto regulamenta o Cadastro Municipal da Pessoa com Transtorno do Espectro Autista (TEA) e a Carteira de Identificação do Autista, em versão física e digital.",
+  "As inscrições nos chamamentos vão até 13 de janeiro de 2027. A ASDUC acompanha essas medidas e orienta os associados a conhecerem os novos serviços, que podem ajudar nos encaminhamentos do dia a dia.",
+  "Fonte: Mais Goiás, 10 de dezembro de 2026."
+ ],
+ link: ["Ler na fonte", "https://www.maisgoias.com.br/cidades/goiania/goiania-tera-novos-servicos-de-inclusao-e-assistencia-social-veja-o-que-muda-para-idosos-autistas-e-surdos/"]
+},
+{
  data: "2024-01-19",
  cor: "yellow",
  titulo: "Adicional de até 40% sobre o vencimento",
