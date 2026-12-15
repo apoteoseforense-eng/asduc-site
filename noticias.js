@@ -4,6 +4,26 @@
 window.NOTICIAS = [
 {
  data: "2026-12-15",
+ cor: "orange",
+ titulo: "ASDUC define as pautas dos Educadores Sociais de Goiânia",
+ resumo: "Mudança de enquadramento, plano de carreira próprio, Incentivo Funcional para quem está na ponta e aposentadoria com tempo especial.",
+ texto: [
+  "Prezados Educadores Sociais,",
+  "A ASDUC organizou as reivindicações da categoria em quatro pautas. Elas resumem o que defendemos junto à Prefeitura de Goiânia e à SEMASDH e vão orientar a nossa atuação daqui em diante.",
+  "## 1. Mudança de enquadramento",
+  "Hoje o Educador Social está na tabela de 30 horas dos servidores administrativos. No topo da carreira, o servidor administrativo de 40 horas recebe R$ 6.397,31, enquanto o Educador Social recebe R$ 2.609,55. Queremos um enquadramento à altura da complexidade e da responsabilidade do trabalho que fazemos.",
+  "## 2. Plano de carreira próprio",
+  "O Educador Social tem atribuições próprias, que não se confundem com as dos demais cargos administrativos. Por isso defendemos uma carreira só nossa, com progressão automática a cada dois anos.",
+  "## 3. Incentivo Funcional para quem está na ponta",
+  "Os servidores que trabalham nas unidades de atendimento da SEMASDH lidam todos os dias com famílias e pessoas em situação de vulnerabilidade. Reivindicamos o Adicional de Incentivo Funcional para esses servidores, incorporado à remuneração para efeito de férias, licença-prêmio por assiduidade, aposentadoria e disponibilidade.",
+  "## 4. Aposentadoria com tempo especial",
+  "Queremos idade e tempo de contribuição reduzidos para quem trabalha nos equipamentos públicos da SEMASDH, reconhecendo o desgaste próprio desse trabalho.",
+  "## Participe",
+  "Essas pautas são de toda a categoria. Se você tem sugestões, relatos ou quer ajudar na mobilização, fale com a ASDUC pelo WhatsApp (62) 9929-8646."
+ ]
+},
+{
+ data: "2026-12-15",
  cor: "purple",
  titulo: "Regulamentação da profissão de educador social está parada no Senado há dois anos",
  resumo: "O PL 2941/2019 voltou ao Senado em novembro de 2023 e ainda espera um relator na Comissão de Constituição e Justiça.",
