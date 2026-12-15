@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Gera as páginas do site da ASDUC.
+
+Fonte do conteúdo:
+  src/*.html      corpo de cada página
+  noticias.js     notícias (uma por objeto)
+Rode `python3 build.py` depois de mudar qualquer um deles. Precisa de Node.js
+para ler o noticias.js.
+"""
+import html, json, os, re, subprocess, unicodedata
+from urllib.parse import quote
+
+SITE = "https://www.asduc.com.br/"
+CORES = ["purple", "red", "yellow", "blue", "green", "orange"]
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
+         "agosto", "setembro", "outubro", "novembro", "dezembro"]
+MENU = [("index.html", "Início"), ("quem-somos.html", "Quem somos"),
+        ("direitos.html", "Nossos direitos"), ("servicos.html", "Serviços"),
+        ("noticias.html", "Notícias"), ("contato.html", "Contato")]
+FILIE = "https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform"
+WA = "https://wa.me/556299298646"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+e = html.escape
+
+
+def slug(t):
+    t = unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    return t if len(t) <= 70 else t[:70].rsplit("-", 1)[0]
+
+
+def data_br(d):
+    y, m, dd = map(int, d.split("-"))
+    return f"{dd} de {MESES[m - 1]} de {y}"
+
+
+def corpo(linhas):
+    out, ul = [], False
+    for s in linhas:
+        if s.startswith("- "):
+            if not ul:
+                out.append("<ul>"); ul = True
+            out.append(f"<li>{e(s[2:])}</li>")
+            continue
+        if ul:
+            out.append("</ul>"); ul = False
+        out.append(f"<h2>{e(s[3:])}</h2>" if s.startswith("## ") else f"<p>{e(s)}</p>")
+    if ul:
+        out.append("</ul>")
+    return "\n".join(out)
+
+
+def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
+    ativo = ativo or arquivo
+    nav = "\n".join(
+        f'   <a href="{root}{h}"{" aria-current=\"page\"" if h == ativo else ""}>{t}</a>'
+        for h, t in MENU)
+    url = SITE + ("" if arquivo == "index.html" else arquivo)
+    tt = "ASDUC Goiânia" if arquivo == "index.html" else f"{titulo} | ASDUC Goiânia"
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(tt)}</title>
+<meta name="claude:search" content="Site de uma associação de educadores sociais, em português, com cara de cartaz: títulos condensados em preto, selo da associação e seis cores. Páginas de início, quem somos, direitos e remuneração, serviços com requerimentos e documentos, notícias e contato.">
+<meta name="description" content="{e(desc)}">
+<meta property="og:type" content="{"article" if "/" in arquivo else "website"}">
+<meta property="og:site_name" content="ASDUC Goiânia">
+<meta property="og:title" content="{e(titulo)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}img/selo-asduc.png">
+<meta property="og:url" content="{url}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="{root}img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}assets/style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+ <div class="bar">
+  <a class="brand" href="{root}index.html"><img src="{root}img/selo-180.png" alt="" width="52" height="52"><span><b>ASDUC</b><small>Educadores Sociais de Goiânia</small></span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="top" id="nav" aria-label="Principal">
+{nav}
+   <a class="btn dark" href="{FILIE}">Filie-se</a>
+  </nav>
+ </div>
+</header>
+<main id="conteudo">
+{conteudo}
+</main>
+<footer class="band">
+ <div class="wrap">
+  <img src="{root}img/selo-180.png" alt="" width="88" height="88">
+  <div>
+   <p class="fname">ASDUC, Associação dos Educadores Sociais de Goiânia</p>
+   <p>asducgo@gmail.com<br>WhatsApp (62) 9929-8646</p>
+   <p>Juntos, podemos fazer a diferença.</p>
+  </div>
+  <nav aria-label="Rodapé">
+{nav}
+  </nav>
+ </div>
+</footer>
+<div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mbar"><a class="btn wa" href="{WA}">WhatsApp</a><a class="btn dark" href="{FILIE}">Filie-se</a></div>
+<script src="{root}assets/app.js"></script>
+</body>
+</html>
+"""
+
+
+def cartao(n, root=""):
+    return (f'<a class="post" href="{root}noticias/{n["slug"]}.html" style="--c:var(--{n.get("cor") or "blue"})">'
+            f'<time datetime="{e(n["data"])}">{data_br(n["data"])}</time>'
+            f'<h3>{e(n["titulo"])}</h3><p>{e(n["resumo"])}</p>'
+            f'<span class="more">Ler a notícia</span></a>')
+
+
+def main():
+    os.chdir(ROOT)
+    js = "global.window={};" + open("noticias.js", encoding="utf-8").read() + ";process.stdout.write(JSON.stringify(window.NOTICIAS))"
+    noticias = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    noticias.sort(key=lambda n: n["data"], reverse=True)
+    for n in noticias:
+        n["slug"] = slug(n["titulo"])
+
+    paginas = {
+        "index.html": ("ASDUC, Associação dos Educadores Sociais de Goiânia",
+                       "Representação, informação e apoio aos Educadores Sociais de Goiânia. Filie-se."),
+        "quem-somos.html": ("Quem somos", "Missão, valores, objetivos e Conselho Fiscal da ASDUC."),
+        "direitos.html": ("Nossos direitos", "Tabelas de vencimentos de 30h e 40h, Adicional de Titulação e Adicional de Incentivo à Profissionalização."),
+        "servicos.html": ("Serviços", "Requerimentos e documentos para os Educadores Sociais da SEDHS."),
+        "noticias.html": ("Notícias", "Orientações, comunicados e notícias da ASDUC."),
+        "contato.html": ("Contato", "WhatsApp, e-mail, redes sociais e calendário de aniversariantes da ASDUC."),
+    }
+    for arq, (tit, desc) in paginas.items():
+        c = open(f"src/{arq}", encoding="utf-8").read()
+        c = c.replace("{{ULTIMAS}}", "\n".join(cartao(n) for n in noticias[:3]))
+        c = c.replace("{{TODAS}}", "\n".join(cartao(n) for n in noticias))
+        open(arq, "w", encoding="utf-8").write(layout(arq, tit, desc, c))
+
+    os.makedirs("noticias", exist_ok=True)
+    validos = set()
+    for i, n in enumerate(noticias):
+        arq = f'noticias/{n["slug"]}.html'
+        validos.add(arq)
+        url = SITE + arq
+        extra = f'<a class="btn dark" href="{e(n["link"][1])}">{e(n["link"][0])}</a>' if n.get("link") else ""
+        outras = [m for m in noticias if m is not n][:2]
+        c = f"""<article class="band artigo" style="--c:var(--{n.get("cor") or "blue"})">
+ <div class="wrap">
+  <p class="voltar"><a href="../noticias.html">Todas as notícias</a></p>
+  <time datetime="{e(n["data"])}">{data_br(n["data"])}</time>
+  <h1>{e(n["titulo"])}</h1>
+  <p class="lead">{e(n["resumo"])}</p>
+  <div class="texto">
+{corpo(n["texto"])}
+  </div>
+  <div class="acoes">{extra}<a class="btn wa" href="https://wa.me/?text={quote(n["titulo"] + " " + url)}">Compartilhar no WhatsApp</a></div>
+ </div>
+</article>
+<section class="band pauta">
+ <div class="wrap">
+  <h2>Leia também</h2>
+  <div class="news">{"".join(cartao(m, "../") for m in outras)}</div>
+ </div>
+</section>"""
+        open(arq, "w", encoding="utf-8").write(layout(arq, n["titulo"], n["resumo"], c, root="../", ativo="noticias.html"))
+    for f in os.listdir("noticias"):
+        if f"noticias/{f}" not in validos:
+            os.remove(f"noticias/{f}")
+    mapa = {"/p/institucional.html": "/quem-somos.html", "/p/conselho-fiscal.html": "/quem-somos.html#conselho",
+            "/p/procedimentos-administrativos.html": "/servicos.html", "/p/documentacao.html": "/servicos.html#documentos",
+            "/p/inscricao.html": FILIE, "/p/contato.html": "/contato.html", "/p/aniversarios.html": "/contato.html#aniversarios"}
+    c404 = f"""<section class="band pagehead" style="--c:var(--red)">
+ <div class="wrap">
+  <h1>Página não encontrada</h1>
+  <p class="lead">O site da ASDUC mudou de endereço interno. Use o menu acima ou volte para a <a href="/index.html">página inicial</a>.</p>
+ </div>
+</section>
+<script>{{const m={json.dumps(mapa)},p=location.pathname;if(m[p])location.replace(m[p]);else if(/^\\/20\\d\\d\\//.test(p))location.replace('/noticias.html')}}</script>"""
+    open("404.html", "w", encoding="utf-8").write(layout("404.html", "Página não encontrada", "Página não encontrada no site da ASDUC.", c404, root="/"))
+    print(f"ok: {len(paginas)} páginas e {len(noticias)} notícias")
+
+
+if __name__ == "__main__":
+    main()
