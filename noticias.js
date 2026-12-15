@@ -4,6 +4,32 @@
 window.NOTICIAS = [
 {
  data: "2026-12-15",
+ cor: "purple",
+ titulo: "Educador social na lei: o que mudou em 2026 e o que ainda falta",
+ resumo: "A Lei 15.326/2026 reconheceu quem dá aula na educação infantil como magistério. A regulamentação da nossa profissão segue parada no Senado.",
+ texto: [
+  "Prezados Educadores Sociais,",
+  "Desde janeiro, muita gente pergunta se a nova lei do magistério na educação infantil vale para a nossa categoria. A ASDUC preparou este resumo para explicar o que a lei diz, para quem ela vale e o que ainda falta para a profissão de educador social.",
+  "## O que diz a Lei nº 15.326/2026",
+  "Publicada em 7 de janeiro de 2026, a lei altera a Lei do Piso (Lei nº 11.738/2008) e a LDB (Lei nº 9.394/1996). Ela reconhece como profissionais do magistério os professores da educação infantil, que atendem crianças de 0 a 5 anos em creches e pré-escolas.",
+  "- Vale para quem exerce a docência e atua diretamente com as crianças, independentemente do nome do cargo.",
+  "- Exige formação mínima em magistério (nível médio) ou em nível superior e ingresso por concurso público.",
+  "- Com isso, esses profissionais passam a ter direito ao piso salarial nacional do magistério e ao enquadramento na carreira docente.",
+  "- A lei reconhece o princípio da integralidade entre cuidar, brincar e educar.",
+  "- Cabe a cada prefeitura ou estado regulamentar a aplicação.",
+  "## E os educadores sociais?",
+  "A lei não cita os educadores sociais. Ela trata de quem dá aula na educação infantil. Em alguns municípios, quem faz esse trabalho em creches tem o cargo de educador social e pode ser alcançado pela lei, porque o que conta é a função, e não o nome do cargo.",
+  "Os Educadores Sociais de Goiânia que atuam na rede de assistência social da SEMASDH exercem outra função e, por isso, não estão automaticamente incluídos. Mesmo assim, a lei reforça um argumento que a ASDUC defende há tempos: o trabalho deve ser valorizado pelo que de fato é feito.",
+  "## O que ainda falta: a regulamentação da profissão",
+  "O Projeto de Lei nº 2941/2019, que regulamenta a profissão de educador social, foi aprovado pela Câmara dos Deputados e enviado ao Senado em 1º de novembro de 2023. Desde então, segue aguardando apreciação.",
+  "A regulamentação daria à categoria uma definição nacional de atribuições e de formação, base importante para as nossas reivindicações por carreira e remuneração.",
+  "A ASDUC acompanha os dois temas. Se você tem dúvidas sobre o seu enquadramento, fale com a gente pelo WhatsApp (62) 9929-8646.",
+  "Fontes: Lei nº 15.326, de 6 de janeiro de 2026 (Planalto); Agência Senado, 7 de janeiro de 2026; Câmara dos Deputados, ficha de tramitação do PL 2941/2019."
+ ],
+ link: ["Ler a Lei nº 15.326/2026", "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15326.htm"]
+},
+{
+ data: "2026-12-15",
  cor: "green",
  titulo: "Goiânia anuncia novas vagas de acolhimento para idosos e serviços de inclusão",
  resumo: "SEMASDH abre chamamentos para 70 vagas de acolhimento de idosos e para uma Central de Libras, e regulamenta a carteira do autista.",
