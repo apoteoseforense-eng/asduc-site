@@ -6,10 +6,10 @@ window.NOTICIAS = [
  data: "2026-12-15",
  cor: "green",
  titulo: "Goiânia anuncia novas vagas de acolhimento para idosos e serviços de inclusão",
- resumo: "Semasdh abre chamamentos para 70 vagas de acolhimento de idosos e para uma Central de Libras, e regulamenta a carteira do autista.",
+ resumo: "SEMASDH abre chamamentos para 70 vagas de acolhimento de idosos e para uma Central de Libras, e regulamenta a carteira do autista.",
  texto: [
   "Prezados Educadores Sociais,",
-  "No dia 9 de dezembro, a Prefeitura de Goiânia anunciou três medidas na área de assistência social e direitos humanos, coordenadas pela Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos (Semasdh). Elas tocam diretamente a rede de proteção social em que a nossa categoria atua.",
+  "No dia 9 de dezembro, a Prefeitura de Goiânia anunciou três medidas na área de assistência social e direitos humanos, coordenadas pela Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos (SEMASDH). Elas tocam diretamente a rede de proteção social em que a nossa categoria atua.",
   "## Acolhimento de idosos",
   "O Edital de Chamamento Público nº 001/2026 vai selecionar Organizações da Sociedade Civil (OSCs) para ofertar 70 vagas de acolhimento:",
   "- 60 vagas em Instituições de Longa Permanência para Idosos (ILPIs);",
