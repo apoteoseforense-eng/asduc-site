@@ -3,6 +3,27 @@
 // Parágrafo que começa com "## " vira subtítulo; com "- " vira item de lista.
 window.NOTICIAS = [
 {
+ data: "2026-12-21",
+ cor: "blue",
+ titulo: "Goiânia passa a pagar aluguel social para mulheres em situação de violência",
+ resumo: "O auxílio de R$ 350 ou R$ 700 por mês é concedido pela SEMASDH a mulheres que precisam sair de casa por causa da violência doméstica.",
+ texto: [
+  "Prezados Educadores Sociais,",
+  "Goiânia tem um novo benefício da assistência social: o aluguel social para mulheres em situação de violência doméstica e familiar que precisam deixar a própria casa. Chamado de Goiânia Por Elas, o auxílio é concedido pela SEMASDH e foi regulamentado pela Resolução nº 83 do Conselho Municipal de Assistência Social, publicada no Diário Oficial do Município em 24 de novembro, com base na Lei Municipal nº 11.707/2026. Como muitos de nós trabalhamos nas unidades da SEMASDH, reunimos aqui o que é preciso saber para orientar quem chegar até nós.",
+  "## Quem pode receber",
+  "- Mulheres cis e trans, com 18 anos ou mais (ou emancipadas), em situação de violência doméstica e familiar, que saíram ou precisam sair de casa por segurança.",
+  "- Que morem em Goiânia há pelo menos três anos sem interrupção e não tenham outra moradia segura nem dinheiro para pagar um aluguel imediatamente.",
+  "- Com o Cadastro Único (CadÚnico) atualizado e medida protetiva de urgência em vigor, concedida pelo Juizado de Violência Doméstica e Familiar contra a Mulher da comarca de Goiânia.",
+  "- Com renda de até um terço do salário mínimo por pessoa ou renda familiar total de até três salários mínimos. A renda do agressor não entra na conta quando a equipe técnica verificar que a mulher não tem acesso a ela.",
+  "Têm prioridade as mulheres em alto risco, como aquelas cuja medida protetiva foi descumprida, as que cuidam de crianças, adolescentes, idosos ou pessoas com deficiência e as que não têm uma rede de apoio segura.",
+  "## Valores, prazo e como pedir",
+  "O auxílio é de R$ 350 por mês para a mulher que mora sozinha e de R$ 700 para quem tem filhos ou outros dependentes. Ele começa com três meses e pode ser prorrogado, após nova avaliação técnica, até o limite de 12 meses. O pedido é feito nas unidades da rede municipal de assistência social ou por encaminhamento da rede de proteção, e o caso é avaliado por assistente social. A falta de documentos não impede a aprovação de forma automática: nesse caso, a SEMASDH deve ajudar a providenciá-los.",
+  "Nos primeiros seis dias de atendimento, a partir de 26 de novembro, a Prefeitura recebeu 26 mulheres interessadas. Nove tiveram parecer técnico favorável, cinco estavam em análise e 12 foram orientadas e encaminhadas à Rede de Proteção às Mulheres.",
+  "Fonte: Mais Goiás, 25 de novembro de 2026; Enquanto Isso em Goiás, 2 de dezembro de 2026."
+ ],
+ link: ["Ler na fonte", "https://www.maisgoias.com.br/cidades/mulheres-vitimas-de-violencia-domestica-poderao-receber-ate-r-700-por-mes-para-pagar-aluguel-em-goiania/"]
+},
+{
  data: "2026-12-15",
  cor: "orange",
  titulo: "ASDUC define as pautas dos Educadores Sociais de Goiânia",
