@@ -19,6 +19,6 @@ python3 build.py
 
 e faça o commit dos arquivos gerados junto. Precisa de Python 3 e Node.js.
 
-Para publicar uma notícia nova, copie um bloco em `noticias.js` e troque data, cor, título, resumo e texto. Parágrafo que começa com `## ` vira subtítulo; com `- ` vira item de lista.
+Para publicar uma notícia nova, copie um bloco em `noticias.js` e troque data, cor, título, resumo e texto. Parágrafo que começa com `## ` vira subtítulo; com `- ` vira item de lista. Linhas seguidas que começam com `| ` viram tabela (a primeira é o cabeçalho, colunas separadas por `|`).
 
 `COMO-PUBLICAR.md` tem o passo a passo do GitHub Pages e do domínio.

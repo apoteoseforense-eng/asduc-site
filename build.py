@@ -34,9 +34,28 @@ def data_br(d):
     return f"{dd} de {MESES[m - 1]} de {y}"
 
 
+def tabela(linhas):
+    cel = [[c.strip() for c in l.strip("| ").split("|")] for l in linhas]
+    cab = "".join(f'<th scope="col">{e(c)}</th>' for c in cel[0])
+    corpo_t = "".join(
+        f'<tr><th scope="row">{e(r[0])}</th>'
+        + "".join(f'<td data-t="{e(t)}">{e(c)}</td>' for t, c in zip(cel[0][1:], r[1:])) + "</tr>"
+        for r in cel[1:])
+    return f'<table class="comp"><thead><tr>{cab}</tr></thead><tbody>{corpo_t}</tbody></table>'
+
+
 def corpo(linhas):
-    out, ul = [], False
-    for s in linhas:
+    out, ul, tab = [], False, []
+    for s in list(linhas) + [""]:
+        if s.startswith("| "):
+            if ul:
+                out.append("</ul>"); ul = False
+            tab.append(s)
+            continue
+        if tab:
+            out.append(tabela(tab)); tab = []
+        if not s:
+            continue
         if s.startswith("- "):
             if not ul:
                 out.append("<ul>"); ul = True
