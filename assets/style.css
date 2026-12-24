@@ -232,3 +232,18 @@ table.comp{min-width:0;font-size:16px;line-height:1.45;margin:0 0 1.4em}
 .news.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:960px){.news.tres{grid-template-columns:1fr}}
 section[hidden]{display:none}
+
+/* ---- mensagem de Natal ---- */
+.natal{background:var(--red);color:#fff;padding:0 max(5vw,16px)}
+.natal .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.natal img{height:clamp(300px,30vw,400px);width:auto;box-sizing:content-box;padding:24px clamp(20px,4vw,56px) 0;background:#fff}
+.natal h2{font-size:clamp(54px,8vw,112px);margin-bottom:.2em}
+.natal .lead{max-width:46ch}
+.natal .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.natal .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:700px){
+ .natal{padding:0}
+ .natal .wrap{grid-template-columns:1fr;gap:0}
+ .natal img{width:100%;height:260px;object-fit:contain;box-sizing:border-box;padding-top:16px}
+ .natal .wrap>div{padding:28px max(5vw,16px) 36px}
+}
