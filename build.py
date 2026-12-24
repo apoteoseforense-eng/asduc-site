@@ -7,7 +7,7 @@ Fonte do conteúdo:
 Rode `python3 build.py` depois de mudar qualquer um deles. Precisa de Node.js
 para ler o noticias.js.
 """
-import html, json, os, re, subprocess, unicodedata
+import hashlib, html, json, os, re, subprocess, unicodedata
 from urllib.parse import quote
 
 SITE = "https://www.asduc.com.br/"
@@ -21,6 +21,12 @@ FILIE = "https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv
 WA = "https://wa.me/556299298646"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
+
+
+def versao(arq):
+    """Endereço com a versão do arquivo, para o navegador não usar uma cópia antiga em cache."""
+    with open(os.path.join(ROOT, arq), "rb") as f:
+        return f"{arq}?v={hashlib.sha256(f.read()).hexdigest()[:8]}"
 
 
 def slug(t):
@@ -95,7 +101,7 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}{versao("assets/style.css")}">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -128,7 +134,7 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
 </footer>
 <div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="mbar"><a class="btn wa" href="{WA}">WhatsApp</a><a class="btn dark" href="{FILIE}">Filie-se</a></div>
-<script src="{root}assets/app.js"></script>
+<script src="{root}{versao("assets/app.js")}"></script>
 </body>
 </html>
 """
