@@ -14,10 +14,9 @@
 <meta property="og:url" content="https://www.asduc.com.br/quem-somos.html">
 <link rel="canonical" href="https://www.asduc.com.br/quem-somos.html">
 <link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=ecb76c91">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=8b75b450">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -38,58 +37,74 @@
  </div>
 </header>
 <main id="conteudo">
-<section class="band pagehead" style="--c:var(--red)">
+<section class="pagehead red">
  <div class="wrap">
-  <h1>Quem somos</h1>
-  <p class="lead">Uma organização social, sem fins lucrativos, fundada em 2023 para unir e fortalecer a categoria de Educadores Sociais em Goiânia.</p>
+  <div>
+   <h1>Quem somos</h1>
+   <p class="lead">Uma organização social, sem fins lucrativos, fundada em 2023 para unir e fortalecer a categoria de Educadores Sociais em Goiânia.</p>
+  </div>
+  <img class="selo" src="img/selo-asduc.png" alt="Selo da ASDUC" width="520" height="520">
  </div>
 </section>
 <section class="band" id="quem-somos">
  <div class="wrap">
-  <div class="two">
-   <div>
-        <p class="lead">A ASDUC é uma organização de caráter social, sem fins lucrativos, fundada para unir e fortalecer a categoria de Educadores Sociais em Goiânia.</p>
-    <p>Nossa missão é promover o aprimoramento contínuo dos Educadores Sociais, proporcionar-lhes representatividade e apoio em suas demandas, além de fomentar a integração e o respeito aos valores éticos e sociais da profissão e da comunidade.</p>
-   </div>
-   <ul class="vals">
-    <li style="--c:var(--red)"><div><h3>Compromisso social</h3><p>Nossa atuação é norteada pelo compromisso com a transformação social e a promoção da igualdade de oportunidades.</p></div></li>
-    <li style="--c:var(--blue)"><div><h3>Transparência e responsabilidade</h3><p>Gestão transparente e responsável dos recursos, com todas as atividades conduzidas de forma ética e sustentável.</p></div></li>
-    <li style="--c:var(--green)"><div><h3>Colaboração e cooperação</h3><p>Acreditamos na união de esforços para alcançar resultados em prol da categoria e da comunidade.</p></div></li>
-   </ul>
-  </div>
-  <ul class="objs" id="objs"></ul>
+  <h2>Nossa missão</h2>
+  <p class="missao">Promover o aprimoramento contínuo dos Educadores Sociais, proporcionar-lhes representatividade e apoio em suas demandas, além de fomentar a integração e o respeito aos valores éticos e sociais da profissão e da comunidade.</p>
+  <ul class="vals">
+   <li><h3>Compromisso social</h3><p>Nossa atuação é norteada pelo compromisso com a transformação social e a promoção da igualdade de oportunidades.</p></li>
+   <li><h3>Transparência e responsabilidade</h3><p>Gestão transparente e responsável dos recursos, com todas as atividades conduzidas de forma ética e sustentável.</p></li>
+   <li><h3>Colaboração e cooperação</h3><p>Acreditamos na união de esforços para alcançar resultados em prol da categoria e da comunidade.</p></li>
+  </ul>
+ </div>
+</section>
+<section class="band cinza">
+ <div class="wrap lado">
+  <h2>O que fazemos</h2>
+  <ul class="lista">
+   <li><h3>Fortalecimento profissional</h3><p>Ações que incentivem o aprendizado contínuo, a troca de conhecimentos e a capacitação.</p></li>
+   <li><h3>Defesa da categoria</h3><p>Representação junto ao Poder Público Municipal, pelo respeito aos direitos trabalhistas e funcionais.</p></li>
+   <li><h3>Interação e debates</h3><p>Espaços de discussão que contribuem para políticas públicas mais efetivas.</p></li>
+   <li><h3>Atuação social</h3><p>Projetos que levam educação e assistência social a quem está em situação de vulnerabilidade.</p></li>
+   <li><h3>Parcerias e intercâmbio</h3><p>Troca de boas práticas com associações de profissionais de todo o país.</p></li>
+  </ul>
  </div>
 </section>
 <section class="band" id="conselho">
- <div class="wrap two">
+ <div class="wrap lado">
   <div>
    <h2>Conselho Fiscal</h2>
    <p>O Conselho Fiscal monitora as atividades financeiras da ASDUC para garantir que sigam as regras e os princípios éticos, sugere melhorias para a eficiência e a sustentabilidade financeira e compartilha as informações com os associados, junto com a diretoria.</p>
   </div>
-  <div class="people" id="people"></div>
+  <ul class="lista">
+   <li><h3>Bergson Faleiro Miranda</h3><p>Presidente do Conselho Fiscal</p></li>
+   <li><h3>Renata Cardoso Azevedo</h3><p>1ª Conselheira, Educadora Social</p></li>
+   <li><h3>Evelline Michelle Vieira Costa</h3><p>2ª Conselheira, Educadora Social</p></li>
+  </ul>
  </div>
 </section>
+
 </main>
 <footer class="band">
  <div class="wrap">
-  <img src="img/selo-180.png" alt="" width="88" height="88">
-  <div>
-   <p class="fname">ASDUC, Associação dos Educadores Sociais de Goiânia</p>
-   <p>asducgo@gmail.com<br>WhatsApp (62) 9929-8646</p>
-   <p>Juntos, podemos fazer a diferença.</p>
+  <div class="chamada">
+   <p class="grito">Juntos, podemos fazer a diferença</p>
+   <a class="btn claro" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Quero me filiar</a>
   </div>
-  <nav aria-label="Rodapé">
+  <div class="base">
+   <img src="img/selo-180.png" alt="" width="88" height="88">
+   <p><b>ASDUC, Associação dos Educadores Sociais de Goiânia</b><br><a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a><br><a href="https://wa.me/556299298646">WhatsApp (62) 9929-8646</a></p>
+   <nav aria-label="Rodapé">
    <a href="index.html">Início</a>
    <a href="quem-somos.html" aria-current="page">Quem somos</a>
    <a href="direitos.html">Nossos direitos</a>
    <a href="servicos.html">Serviços</a>
    <a href="noticias.html">Notícias</a>
    <a href="contato.html">Contato</a>
-  </nav>
+   </nav>
+  </div>
  </div>
 </footer>
-<div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="mbar"><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></div>
-<script src="assets/app.js?v=cc40c2ec"></script>
+<script src="assets/app.js?v=e96fa35a"></script>
 </body>
 </html>

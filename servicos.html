@@ -5,19 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serviços | ASDUC Goiânia</title>
 <meta name="claude:search" content="Site de uma associação de educadores sociais, em português, com cara de cartaz: títulos condensados em preto, selo da associação e seis cores. Páginas de início, quem somos, direitos e remuneração, serviços com requerimentos e documentos, notícias e contato.">
-<meta name="description" content="Requerimentos e documentos para os Educadores Sociais da SEDHS.">
+<meta name="description" content="Requerimentos e documentos para os Educadores Sociais da SEMASDH.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASDUC Goiânia">
 <meta property="og:title" content="Serviços">
-<meta property="og:description" content="Requerimentos e documentos para os Educadores Sociais da SEDHS.">
+<meta property="og:description" content="Requerimentos e documentos para os Educadores Sociais da SEMASDH.">
 <meta property="og:image" content="https://www.asduc.com.br/img/selo-asduc.png">
 <meta property="og:url" content="https://www.asduc.com.br/servicos.html">
 <link rel="canonical" href="https://www.asduc.com.br/servicos.html">
 <link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=ecb76c91">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=8b75b450">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -38,55 +37,73 @@
  </div>
 </header>
 <main id="conteudo">
-<section class="band pagehead" style="--c:var(--purple)">
+<section class="pagehead purple">
  <div class="wrap">
-  <h1>Serviços</h1>
-  <p class="lead">Requerimentos e documentos que fazem parte do dia a dia do Educador Social na SEDHS.</p>
+  <div>
+   <h1>Serviços</h1>
+   <p class="lead">Requerimentos e documentos que fazem parte do dia a dia do Educador Social na SEMASDH.</p>
+  </div>
+  <div class="busca">
+   <label for="busca">Procure um requerimento ou documento</label>
+   <input id="busca" type="search" placeholder="Ex.: férias, atestado, estatuto" autocomplete="off">
+  </div>
  </div>
 </section>
-<section class="band buscaband">
- <div class="wrap">
-  <label for="busca">Procure um requerimento ou documento</label>
-  <input id="busca" type="search" placeholder="Ex.: férias, atestado, estatuto" autocomplete="off">
-  <p id="nada" hidden>Nada encontrado com esse nome. <a href="contato.html">Fale com a ASDUC</a> e ajudamos você.</p>
- </div>
-</section>
+<p class="wrap nada" id="nada" role="status" hidden>Nada encontrado com esse nome. <a href="contato.html">Fale com a ASDUC</a> e ajudamos você.</p>
 <section class="band" id="requerimentos">
- <div class="wrap">
-  <h2>Requerimentos</h2>
-  <p>Informações e orientações para os principais procedimentos administrativos na Secretaria Municipal de Desenvolvimento Humano e Social (SEDHS).</p>
-  <div class="grid" id="reqs"></div>
-  <p style="margin-top:28px">Precisa de ajuda com algum pedido? <a href="contato.html"><b>Fale com a ASDUC</b></a> e orientamos você no passo a passo.</p>
+ <div class="wrap lado">
+  <div>
+   <h2>Requerimentos</h2>
+   <p>Escolha o procedimento e a conversa já abre no WhatsApp com o assunto escrito. A ASDUC orienta você no passo a passo dos pedidos à SEMASDH.</p>
+  </div>
+  <ul class="lista busc">
+   <li><a class="row" href="https://wa.me/556299298646?text=Ol%C3%A1%2C%20ASDUC%21%20Preciso%20de%20ajuda%20com%3A%20Agendamento%20de%20f%C3%A9rias."><h3>Agendamento de férias</h3><p>Prazos, procedimentos e documentação necessária para agendar suas férias.</p><span>Pedir ajuda no WhatsApp</span></a></li>
+   <li><a class="row" href="https://wa.me/556299298646?text=Ol%C3%A1%2C%20ASDUC%21%20Preciso%20de%20ajuda%20com%3A%20Homologa%C3%A7%C3%A3o%20de%20atestado%20m%C3%A9dico."><h3>Homologação de atestado médico</h3><p>Requisitos e procedimentos para homologar afastamentos por motivo de saúde.</p><span>Pedir ajuda no WhatsApp</span></a></li>
+   <li><a class="row" href="https://wa.me/556299298646?text=Ol%C3%A1%2C%20ASDUC%21%20Preciso%20de%20ajuda%20com%3A%20Entrega%20de%20frequ%C3%AAncia."><h3>Entrega de frequência</h3><p>Orientações para o registro preciso e pontual da sua frequência de trabalho.</p><span>Pedir ajuda no WhatsApp</span></a></li>
+   <li><a class="row" href="https://wa.me/556299298646?text=Ol%C3%A1%2C%20ASDUC%21%20Preciso%20de%20ajuda%20com%3A%20Avalia%C3%A7%C3%A3o%20do%20est%C3%A1gio%20probat%C3%B3rio."><h3>Avaliação do estágio probatório</h3><p>Critérios de avaliação, etapas do processo e orientações para uma avaliação justa.</p><span>Pedir ajuda no WhatsApp</span></a></li>
+   <li><a class="row" href="https://wa.me/556299298646?text=Ol%C3%A1%2C%20ASDUC%21%20Preciso%20de%20ajuda%20com%3A%20Atualiza%C3%A7%C3%A3o%20cadastral."><h3>Atualização cadastral</h3><p>Mantenha seus dados pessoais e de contato atualizados junto à ASDUC.</p><span>Pedir ajuda no WhatsApp</span></a></li>
+  </ul>
  </div>
 </section>
-<section class="band docs" id="documentos">
- <div class="wrap">
-  <h2>Documentos</h2>
-  <p class="lead mute">Leis, portarias e manuais que todo Educador Social deve ter à mão.</p>
-  <div class="grid" id="docs"></div>
+<section class="band cinza" id="documentos">
+ <div class="wrap lado">
+  <div>
+   <h2>Documentos</h2>
+   <p>Leis, portarias e manuais que todo Educador Social deve ter à mão.</p>
+  </div>
+  <ul class="lista busc">
+   <li><a class="row" href="https://drive.google.com/file/d/1444g4EfAiDjxXHHIjVFtERE2krrWxZYe/view"><h3>Regimento Interno da SEDHS</h3><span>Abrir PDF</span></a></li>
+   <li><a class="row" href="https://drive.google.com/file/d/1lHAxZSa6ah-nqOd_aGfwhRGTQ8Qo9nCa/view"><h3>Portaria de Regulamentação de Horários dos Servidores da SEDHS</h3><span>Abrir PDF</span></a></li>
+   <li><a class="row" href="https://drive.google.com/file/d/14Kq5M_pSqmuj2Zza4s-Xnpgz4VihJS3L/view"><h3>Lei de Criação do Cargo de Educador Social no Município de Goiânia</h3><span>Abrir PDF</span></a></li>
+   <li><a class="row" href="https://drive.google.com/file/d/14JIJ13B71sNHrBzmANGaEH65vg9tqsUC/view"><h3>Resolução nº 09/2014 do CNAS</h3><span>Abrir PDF</span></a></li>
+   <li><a class="row" href="https://drive.google.com/file/d/13Ra0qENBrJLXR4w0Qpr38Es0vZ5vxjek/view"><h3>Estatuto dos Servidores Públicos do Município de Goiânia</h3><span>Abrir PDF</span></a></li>
+   <li><a class="row" href="https://drive.google.com/file/d/15Unvf1f20z4xa263fP0T6ukC_cNq7vcz/view"><h3>Manual de Padronização dos Atos Oficiais (PGM)</h3><span>Abrir PDF</span></a></li>
+  </ul>
  </div>
 </section>
+
 </main>
 <footer class="band">
  <div class="wrap">
-  <img src="img/selo-180.png" alt="" width="88" height="88">
-  <div>
-   <p class="fname">ASDUC, Associação dos Educadores Sociais de Goiânia</p>
-   <p>asducgo@gmail.com<br>WhatsApp (62) 9929-8646</p>
-   <p>Juntos, podemos fazer a diferença.</p>
+  <div class="chamada">
+   <p class="grito">Juntos, podemos fazer a diferença</p>
+   <a class="btn claro" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Quero me filiar</a>
   </div>
-  <nav aria-label="Rodapé">
+  <div class="base">
+   <img src="img/selo-180.png" alt="" width="88" height="88">
+   <p><b>ASDUC, Associação dos Educadores Sociais de Goiânia</b><br><a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a><br><a href="https://wa.me/556299298646">WhatsApp (62) 9929-8646</a></p>
+   <nav aria-label="Rodapé">
    <a href="index.html">Início</a>
    <a href="quem-somos.html">Quem somos</a>
    <a href="direitos.html">Nossos direitos</a>
    <a href="servicos.html" aria-current="page">Serviços</a>
    <a href="noticias.html">Notícias</a>
    <a href="contato.html">Contato</a>
-  </nav>
+   </nav>
+  </div>
  </div>
 </footer>
-<div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="mbar"><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></div>
-<script src="assets/app.js?v=cc40c2ec"></script>
+<script src="assets/app.js?v=e96fa35a"></script>
 </body>
 </html>

@@ -11,7 +11,6 @@ import hashlib, html, json, os, re, subprocess, unicodedata
 from urllib.parse import quote
 
 SITE = "https://www.asduc.com.br/"
-CORES = ["purple", "red", "yellow", "blue", "green", "orange"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
          "agosto", "setembro", "outubro", "novembro", "dezembro"]
 MENU = [("index.html", "Início"), ("quem-somos.html", "Quem somos"),
@@ -98,9 +97,8 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{root}img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="{root}assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}{versao("assets/style.css")}">
 </head>
 <body>
@@ -121,18 +119,19 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
 </main>
 <footer class="band">
  <div class="wrap">
-  <img src="{root}img/selo-180.png" alt="" width="88" height="88">
-  <div>
-   <p class="fname">ASDUC, Associação dos Educadores Sociais de Goiânia</p>
-   <p>asducgo@gmail.com<br>WhatsApp (62) 9929-8646</p>
-   <p>Juntos, podemos fazer a diferença.</p>
+  <div class="chamada">
+   <p class="grito">Juntos, podemos fazer a diferença</p>
+   <a class="btn claro" href="{FILIE}">Quero me filiar</a>
   </div>
-  <nav aria-label="Rodapé">
+  <div class="base">
+   <img src="{root}img/selo-180.png" alt="" width="88" height="88">
+   <p><b>ASDUC, Associação dos Educadores Sociais de Goiânia</b><br><a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a><br><a href="{WA}">WhatsApp (62) 9929-8646</a></p>
+   <nav aria-label="Rodapé">
 {nav}
-  </nav>
+   </nav>
+  </div>
  </div>
 </footer>
-<div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="mbar"><a class="btn wa" href="{WA}">WhatsApp</a><a class="btn dark" href="{FILIE}">Filie-se</a></div>
 <script src="{root}{versao("assets/app.js")}"></script>
 </body>
@@ -140,11 +139,20 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
 """
 
 
-def cartao(n, root=""):
-    return (f'<a class="post" href="{root}noticias/{n["slug"]}.html" style="--c:var(--{n.get("cor") or "blue"})">'
+def cartao(n, root="", tag="h3"):
+    return (f'<a class="post" href="{root}noticias/{n["slug"]}.html">'
             f'<time datetime="{e(n["data"])}">{data_br(n["data"])}</time>'
-            f'<h3>{e(n["titulo"])}</h3><p>{e(n["resumo"])}</p>'
-            f'<span class="more">Ler a notícia</span></a>')
+            f'<div><{tag}>{e(n["titulo"])}</{tag}><p>{e(n["resumo"])}</p></div></a>')
+
+
+def por_ano(noticias):
+    """Todas as notícias, agrupadas por ano, da mais nova para a mais antiga."""
+    out = []
+    for i, ano in enumerate(sorted({n["data"][:4] for n in noticias}, reverse=True)):
+        itens = "\n".join(f"<li>{cartao(n)}</li>" for n in noticias if n["data"][:4] == ano)
+        out.append(f'<section class="band ano{" cinza" if i % 2 else ""}">\n <div class="wrap lado">\n  <h2>{ano}</h2>\n'
+                   f'  <ul class="lista busc">\n{itens}\n  </ul>\n </div>\n</section>')
+    return "\n".join(out)
 
 
 def main():
@@ -159,15 +167,15 @@ def main():
         "index.html": ("ASDUC, Associação dos Educadores Sociais de Goiânia",
                        "Representação, informação e apoio aos Educadores Sociais de Goiânia. Filie-se."),
         "quem-somos.html": ("Quem somos", "Missão, valores, objetivos e Conselho Fiscal da ASDUC."),
-        "direitos.html": ("Nossos direitos", "Tabelas de vencimentos de 30h e 40h, Adicional de Titulação e Adicional de Incentivo à Profissionalização."),
-        "servicos.html": ("Serviços", "Requerimentos e documentos para os Educadores Sociais da SEDHS."),
+        "direitos.html": ("Nossos direitos", "Tabelas de vencimentos de 30h e 40h, simulador de adicionais, Adicional de Titulação e Adicional de Incentivo à Profissionalização."),
+        "servicos.html": ("Serviços", "Requerimentos e documentos para os Educadores Sociais da SEMASDH."),
         "noticias.html": ("Notícias", "Orientações, comunicados e notícias da ASDUC."),
         "contato.html": ("Contato", "WhatsApp, e-mail, redes sociais e calendário de aniversariantes da ASDUC."),
     }
     for arq, (tit, desc) in paginas.items():
         c = open(f"src/{arq}", encoding="utf-8").read()
         c = c.replace("{{ULTIMAS}}", "\n".join(cartao(n) for n in noticias[:3]))
-        c = c.replace("{{TODAS}}", "\n".join(cartao(n) for n in noticias))
+        c = c.replace("{{TODAS}}", por_ano(noticias))
         open(arq, "w", encoding="utf-8").write(layout(arq, tit, desc, c))
 
     os.makedirs("noticias", exist_ok=True)
@@ -178,7 +186,7 @@ def main():
         url = SITE + arq
         extra = f'<a class="btn dark" href="{e(n["link"][1])}">{e(n["link"][0])}</a>' if n.get("link") else ""
         outras = [m for m in noticias if m is not n][:2]
-        c = f"""<article class="band artigo" style="--c:var(--{n.get("cor") or "blue"})">
+        c = f"""<article class="band artigo">
  <div class="wrap">
   <p class="voltar"><a href="../noticias.html">Todas as notícias</a></p>
   <time datetime="{e(n["data"])}">{data_br(n["data"])}</time>
@@ -190,10 +198,10 @@ def main():
   <div class="acoes">{extra}<a class="btn wa" href="https://wa.me/?text={quote(n["titulo"] + " " + url)}">Compartilhar no WhatsApp</a></div>
  </div>
 </article>
-<section class="band pauta">
- <div class="wrap">
+<section class="band cinza">
+ <div class="wrap lado">
   <h2>Leia também</h2>
-  <div class="news">{"".join(cartao(m, "../") for m in outras)}</div>
+  <ul class="lista">{"".join(f"<li>{cartao(m, '../')}</li>" for m in outras)}</ul>
  </div>
 </section>"""
         open(arq, "w", encoding="utf-8").write(layout(arq, n["titulo"], n["resumo"], c, root="../", ativo="noticias.html"))
@@ -203,14 +211,18 @@ def main():
     mapa = {"/p/institucional.html": "/quem-somos.html", "/p/conselho-fiscal.html": "/quem-somos.html#conselho",
             "/p/procedimentos-administrativos.html": "/servicos.html", "/p/documentacao.html": "/servicos.html#documentos",
             "/p/inscricao.html": FILIE, "/p/contato.html": "/contato.html", "/p/aniversarios.html": "/contato.html#aniversarios"}
-    c404 = f"""<section class="band pagehead" style="--c:var(--red)">
- <div class="wrap">
+    c404 = f"""<section class="pagehead red">
+ <div class="wrap"><div>
   <h1>Página não encontrada</h1>
   <p class="lead">O site da ASDUC mudou de endereço interno. Use o menu acima ou volte para a <a href="/index.html">página inicial</a>.</p>
- </div>
+ </div></div>
 </section>
 <script>{{const m={json.dumps(mapa)},p=location.pathname;if(m[p])location.replace(m[p]);else if(/^\\/20\\d\\d\\//.test(p))location.replace('/noticias.html')}}</script>"""
     open("404.html", "w", encoding="utf-8").write(layout("404.html", "Página não encontrada", "Página não encontrada no site da ASDUC.", c404, root="/"))
+    urls = "".join(f"<url><loc>{SITE}{'' if a == 'index.html' else a}</loc></url>" for a in [*paginas, *sorted(validos)])
+    open("sitemap.xml", "w", encoding="utf-8").write(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     print(f"ok: {len(paginas)} páginas e {len(noticias)} notícias")
 
 
