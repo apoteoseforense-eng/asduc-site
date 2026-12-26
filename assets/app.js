@@ -86,3 +86,15 @@
   const h = location.hash;
   if (mapa[h] && !document.getElementById(h.slice(1))) location.replace(mapa[h]);
 }
+
+// Abaixo-assinado. PRÉVIA: mostra a tela seguinte, mas ainda não envia nem guarda nada.
+{
+  const form = document.getElementById('f-assina');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = document.getElementById('f-ok');
+    form.hidden = true;
+    ok.hidden = false;
+    ok.focus();
+  });
+}

@@ -170,7 +170,7 @@ def main():
         "direitos.html": ("Nossos direitos", "Tabelas de vencimentos de 30h e 40h, simulador de adicionais, Adicional de Titulação e Adicional de Incentivo à Profissionalização."),
         "servicos.html": ("Serviços", "Requerimentos e documentos para os Educadores Sociais da SEMASDH."),
         "noticias.html": ("Notícias", "Orientações, comunicados e notícias da ASDUC."),
-        "abaixo-assinado.html": ("Abaixo-assinado pela mudança de enquadramento", "Educadores Sociais e familiares: assine com a sua conta gov.br o pedido pela mudança de enquadramento."),
+        "abaixo-assinado.html": ("Abaixo-assinado pela mudança de enquadramento", "Educadores Sociais e familiares: assinem o pedido pela mudança de enquadramento."),
         "contato.html": ("Contato", "WhatsApp, e-mail, redes sociais e calendário de aniversariantes da ASDUC."),
     }
     for arq, (tit, desc) in paginas.items():

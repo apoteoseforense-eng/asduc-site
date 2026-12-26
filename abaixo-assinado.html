@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abaixo-assinado pela mudança de enquadramento | ASDUC Goiânia</title>
 <meta name="claude:search" content="Site de uma associação de educadores sociais, em português, com cara de cartaz: títulos condensados em preto, selo da associação e seis cores. Páginas de início, quem somos, direitos e remuneração, serviços com requerimentos e documentos, notícias e contato.">
-<meta name="description" content="Educadores Sociais e familiares: assine com a sua conta gov.br o pedido pela mudança de enquadramento.">
+<meta name="description" content="Educadores Sociais e familiares: assinem o pedido pela mudança de enquadramento.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASDUC Goiânia">
 <meta property="og:title" content="Abaixo-assinado pela mudança de enquadramento">
-<meta property="og:description" content="Educadores Sociais e familiares: assine com a sua conta gov.br o pedido pela mudança de enquadramento.">
+<meta property="og:description" content="Educadores Sociais e familiares: assinem o pedido pela mudança de enquadramento.">
 <meta property="og:image" content="https://www.asduc.com.br/img/selo-asduc.png">
 <meta property="og:url" content="https://www.asduc.com.br/abaixo-assinado.html">
 <link rel="canonical" href="https://www.asduc.com.br/abaixo-assinado.html">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=2e693cf8">
+<link rel="stylesheet" href="assets/style.css?v=4d3358e4">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -96,23 +96,46 @@
  <div class="wrap lado">
   <div>
    <h2>Assine e compartilhe</h2>
-   <p>Educador Social, assine. Se você é da família, assine também, porque esse dinheiro faz diferença na sua casa. É só entrar com a sua conta gov.br. Depois, mande o link para os colegas e para os parentes.</p>
+   <p>Educador Social, assine. Se você é da família, assine também, porque esse dinheiro faz diferença na sua casa. Depois, mande o link para os colegas e para os parentes.</p>
+   <p><a data-falta href="#assinar"><b>Ler o pedido ao Prefeito</b></a></p>
    <p><a href="https://wa.me/556299298646?text=Ol%C3%A1%2C%20ASDUC%21%20Preciso%20de%20ajuda%20para%20assinar%20o%20abaixo-assinado."><b>Preciso de ajuda para assinar</b></a></p>
   </div>
-  <ol class="steps2 assina">
-   <li><b>Confira a sua conta gov.br</b><div>Ela precisa ser prata ou ouro. Se a sua é bronze, aumente o nível no aplicativo gov.br, com o reconhecimento facial.</div></li>
-   <li><b>Baixe o pedido ao Prefeito</b><div>É um arquivo PDF. Leia e guarde no celular ou no computador, sem alterar nada.<a class="btn dark" data-falta href="#assinar">Baixar o pedido</a></div></li>
-   <li><b>Assine no site do governo</b><div>Entre com a sua conta gov.br, escolha o arquivo, marque o lugar da assinatura e confirme com o código que chega no celular. Depois, baixe o arquivo assinado.<a class="btn dark" href="https://assinador.iti.br/">Abrir o assinador gov.br</a></div></li>
-   <li><b>Envie o arquivo assinado</b><div>Mande para a ASDUC pelo formulário. Cada pessoa envia o seu próprio arquivo.<a class="btn dark" data-falta href="#assinar">Enviar minha assinatura</a></div></li>
-  </ol>
+  <div>
+   <form class="sim" id="f-assina" aria-labelledby="f-t">
+    <h2 id="f-t">Sua assinatura</h2>
+    <div class="campos">
+     <label class="cheio" for="f-nome">Nome completo<input id="f-nome" name="nome" autocomplete="name" required></label>
+     <label class="cheio" for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+     <label class="cheio" for="f-vinculo">Você é<select id="f-vinculo" name="vinculo" required><option value="">Escolha</option><option>Educador Social</option><option>Familiar de Educador Social</option></select></label>
+    </div>
+    <label class="aceite" for="f-aceite"><input id="f-aceite" type="checkbox" required><span>Tenho 18 anos ou mais, li o pedido ao Prefeito e autorizo a ASDUC a usar estes dados para registrar a minha assinatura e entregar o pedido à Prefeitura.</span></label>
+    <button class="btn claro" type="submit">Assinar</button>
+    <p class="mute">Você recebe um e-mail para confirmar. A assinatura só conta depois da confirmação.</p>
+   </form>
+   <div class="sim" id="f-ok" tabindex="-1" hidden>
+    <h2>Falta confirmar</h2>
+    <p>Abra o seu e-mail e toque no link que enviamos. A sua assinatura entra na conta depois disso.</p>
+    <a class="btn wa" href="https://wa.me/?text=Apoie%20a%20mudan%C3%A7a%20de%20enquadramento%20dos%20Educadores%20Sociais%20de%20Goi%C3%A2nia%3A%20https%3A%2F%2Fwww.asduc.com.br%2Fabaixo-assinado.html">Mandar para um colega</a>
+   </div>
+   <details class="tab govbr">
+    <summary>Reforce com a sua conta gov.br</summary>
+    <p>Este passo é opcional. A assinatura gov.br confirma que foi você mesmo quem assinou e dá mais peso ao pedido.</p>
+    <ol class="steps2 assina">
+     <li><b>Baixe o pedido ao Prefeito</b><div>É um arquivo PDF. Guarde sem alterar nada.<a class="btn dark" data-falta href="#assinar">Baixar o pedido</a></div></li>
+     <li><b>Assine no site do governo</b><div>A conta precisa ser prata ou ouro. Escolha o arquivo, marque o lugar da assinatura, confirme com o código que chega no celular e baixe o arquivo assinado.<a class="btn dark" href="https://assinador.iti.br/">Abrir o assinador gov.br</a></div></li>
+     <li><b>Envie o arquivo assinado</b><div>Volte aqui e mande o PDF para a ASDUC.<a class="btn dark" data-falta href="#assinar">Enviar o PDF assinado</a></div></li>
+    </ol>
+   </details>
+  </div>
  </div>
 </section>
 <section class="band">
  <div class="wrap lado">
   <h2>Seus dados</h2>
   <ul class="rules">
-   <li>A assinatura gov.br leva o seu nome e o seu CPF dentro do arquivo. Usamos esses dados só para conferir as assinaturas e entregar o pedido à Prefeitura.</li>
-   <li>Nenhum nome ou CPF aparece neste site. Só a equipe da ASDUC responsável pela campanha abre os arquivos.</li>
+   <li>Pedimos só nome, e-mail e o seu vínculo com a categoria. Quem usa o gov.br também envia o CPF, que vai dentro do arquivo assinado.</li>
+   <li>Usamos esses dados só para conferir as assinaturas e entregar o pedido à Prefeitura. O e-mail não vai na lista entregue.</li>
+   <li>Nenhum nome, e-mail ou CPF aparece neste site.</li>
    <li>A ASDUC nunca pede a sua senha do gov.br.</li>
    <li>Para retirar a sua assinatura antes da entrega ou tirar dúvidas, escreva para <a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a>.</li>
   </ul>
@@ -141,6 +164,6 @@
  </div>
 </footer>
 <div class="mbar"><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></div>
-<script src="assets/app.js?v=e96fa35a"></script>
+<script src="assets/app.js?v=76c37ab4"></script>
 </body>
 </html>
