@@ -1,12 +1,21 @@
-<section class="band pagehead" style="--c:var(--blue)">
+<section class="pagehead blue">
  <div class="wrap">
-  <h1>Notícias</h1>
-  <p class="lead">Orientações, comunicados e notícias para os Educadores Sociais de Goiânia.</p>
+  <div>
+   <h1>Notícias</h1>
+   <p class="lead">Orientações, comunicados e notícias para os Educadores Sociais de Goiânia.</p>
+  </div>
+  <div class="busca">
+   <label for="busca">Procure uma notícia</label>
+   <input id="busca" type="search" placeholder="Ex.: titulação, carreira, SEMASDH" autocomplete="off">
+  </div>
  </div>
 </section>
-<section class="band" id="noticias">
+<p class="wrap nada" id="nada" role="status" hidden>Nenhuma notícia com esse termo. Tente uma palavra mais curta.</p>
+<div id="noticias">
+{{TODAS}}
+</div>
+<section class="band cinza">
  <div class="wrap">
-    <div class="news">{{TODAS}}</div>
   <div class="forms">
    <b>Pesquisas com a categoria:</b>
    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKy2tHKpxP8BXjG_IiY4vyHhrXHXAwwhVue3jSK_2-4VPyQ/viewform">Tabela de 40 horas</a>

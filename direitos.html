@@ -5,19 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossos direitos | ASDUC Goiânia</title>
 <meta name="claude:search" content="Site de uma associação de educadores sociais, em português, com cara de cartaz: títulos condensados em preto, selo da associação e seis cores. Páginas de início, quem somos, direitos e remuneração, serviços com requerimentos e documentos, notícias e contato.">
-<meta name="description" content="Tabelas de vencimentos de 30h e 40h, Adicional de Titulação e Adicional de Incentivo à Profissionalização.">
+<meta name="description" content="Tabelas de vencimentos de 30h e 40h, simulador de adicionais, Adicional de Titulação e Adicional de Incentivo à Profissionalização.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASDUC Goiânia">
 <meta property="og:title" content="Nossos direitos">
-<meta property="og:description" content="Tabelas de vencimentos de 30h e 40h, Adicional de Titulação e Adicional de Incentivo à Profissionalização.">
+<meta property="og:description" content="Tabelas de vencimentos de 30h e 40h, simulador de adicionais, Adicional de Titulação e Adicional de Incentivo à Profissionalização.">
 <meta property="og:image" content="https://www.asduc.com.br/img/selo-asduc.png">
 <meta property="og:url" content="https://www.asduc.com.br/direitos.html">
 <link rel="canonical" href="https://www.asduc.com.br/direitos.html">
 <link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=ecb76c91">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=8b75b450">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -38,34 +37,52 @@
  </div>
 </header>
 <main id="conteudo">
-<section class="band pagehead" style="--c:var(--yellow)">
+<section class="pagehead yellow">
  <div class="wrap">
-  <h1>Nossos direitos</h1>
-  <p class="lead">Remuneração, adicionais e o que a lei garante aos Educadores Sociais de Goiânia. Em caso de dúvida, a ASDUC orienta você.</p>
+  <div>
+   <h1>Nossos direitos</h1>
+   <p class="lead">Remuneração, adicionais e o que a lei garante aos Educadores Sociais de Goiânia. Em caso de dúvida, a ASDUC orienta você.</p>
+  </div>
  </div>
 </section>
 <section class="band" id="tabelas">
- <div class="wrap two">
-  <div>
+ <div class="wrap">
+  <div class="lado">
    <h2>Mesma letra, menos da metade do salário</h2>
    <p>Os Educadores Sociais estão vinculados à tabela de 30 horas da Lei nº 357/2022, consideravelmente defasada em relação à tabela de 40 horas dos demais servidores administrativos. Essa disparidade não reflete a importância e a complexidade do nosso trabalho.</p>
-   <div class="cmp">
-    <div><div class="lbl"><span>Servidor administrativo, letra J, nível VI, 40h</span><b>R$ 6.397,31</b></div><div class="track"><div class="fill" style="width:100%;background:var(--ink)"></div></div></div>
-    <div><div class="lbl"><span>Educador Social, letra J, nível IV, 30h</span><b>R$ 2.609,55</b></div><div class="track"><div class="fill" style="width:40.8%;background:var(--red)"></div></div></div>
-   </div>
-   <p class="mute" style="font-size:15px">Tabela de vencimentos de janeiro de 2024. O vale-alimentação de R$ 400 é pago só aos níveis V e VI, de 8 horas diárias.</p>
-   <details class="tab">
-    <summary>Ver as tabelas completas</summary>
-    <div class="tabin">
-     <div class="scroll"><table id="t30"><caption>Carga horária: 30 horas semanais / 135 horas mensais (Educadores Sociais)</caption></table></div>
-     <div class="scroll"><table id="t40"><caption>Carga horária: 40 horas semanais / 180 horas mensais</caption></table></div>
-    </div>
-   </details>
   </div>
+  <dl class="cmp">
+   <div><dt>Servidor administrativo, letra J, nível VI, 40h</dt><dd>R$&nbsp;6.397,31</dd><i style="--w:1;--c:var(--ink)"></i></div>
+   <div><dt>Educador Social, letra J, nível IV, 30h</dt><dd>R$&nbsp;2.609,55</dd><i style="--w:.408;--c:var(--red)"></i></div>
+  </dl>
+  <p class="mute">Tabela de vencimentos de janeiro de 2024. O vale-alimentação de R$ 400 é pago só aos níveis V e VI, de 8 horas diárias.</p>
+  <details class="tab">
+   <summary>Ver as tabelas completas</summary>
+   <div class="scroll" tabindex="0" role="region" aria-label="Tabela de vencimentos de 30 horas"><table id="t30"><caption>Educadores Sociais: 30 horas semanais, 135 horas mensais</caption><thead><tr><th scope="col">Nível</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th></tr></thead><tbody>
+<tr><th scope="row">I</th><td>1.400,00</td><td>1.442,00</td><td>1.485,00</td><td>1.529,82</td><td>1.575,71</td><td>1.622,98</td><td>1.671,67</td><td>1.721,82</td><td>1.773,47</td><td>1.826,67</td></tr>
+<tr><th scope="row">II</th><td>1.600,00</td><td>1.648,00</td><td>1.697,44</td><td>1.748,36</td><td>1.800,81</td><td>1.854,83</td><td>1.910,47</td><td>1.967,78</td><td>2.026,81</td><td>2.087,61</td></tr>
+<tr><th scope="row">III</th><td>1.800,00</td><td>1.854,00</td><td>1.909,62</td><td>1.966,91</td><td>2.025,92</td><td>2.086,69</td><td>2.149,29</td><td>2.213,77</td><td>2.280,19</td><td>2.348,59</td></tr>
+<tr><th scope="row">IV</th><td>2.000,00</td><td>2.060,00</td><td>2.121,80</td><td>2.185,45</td><td>2.251,02</td><td>2.318,55</td><td>2.388,10</td><td>2.459,75</td><td>2.533,54</td><td class="hl2">2.609,55</td></tr>
+</tbody></table></div>
+   <div class="scroll" tabindex="0" role="region" aria-label="Tabela de vencimentos de 40 horas"><table id="t40"><caption>Servidores administrativos: 40 horas semanais, 180 horas mensais</caption><thead><tr><th scope="col">Nível</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th></tr></thead><tbody>
+<tr><th scope="row">V</th><td>3.064,38</td><td>3.156,31</td><td>3.251,00</td><td>3.348,53</td><td>3.448,99</td><td>3.552,46</td><td>3.659,03</td><td>3.768,80</td><td>3.881,86</td><td>3.998,32</td></tr>
+<tr><th scope="row">VI</th><td>4.903,01</td><td>5.050,10</td><td>5.201,60</td><td>5.357,65</td><td>5.518,38</td><td>5.683,93</td><td>5.854,45</td><td>6.030,08</td><td>6.210,98</td><td class="hl">6.397,31</td></tr>
+</tbody></table></div>
+  </details>
+ </div>
+</section>
+<section class="band cinza" id="titulacao">
+ <div class="wrap lado">
   <div>
    <h2>Até 40% a mais com sua formação</h2>
    <p>O Adicional de Titulação, Formação e Aperfeiçoamento (Lei Municipal nº 9.129/2011, arts. 23 a 26, e Decreto nº 1.104/2012) premia quem estuda:</p>
-   <div class="steps" id="steps"></div>
+   <dl class="perc">
+    <div><dt>20%</dt><dd>920 horas de cursos de aperfeiçoamento ou graduação, no último nível da carreira</dd></div>
+    <div><dt>25%</dt><dd>1.200 horas/aula de aperfeiçoamento ou especialização, com 2 anos no último nível</dd></div>
+    <div><dt>30%</dt><dd>Mestrado na área de atribuição do cargo</dd></div>
+    <div><dt>40%</dt><dd>Doutorado na área de atribuição do cargo</dd></div>
+   </dl>
+   <h3>Regras para pedir</h3>
    <ul class="rules">
     <li>Os percentuais não são cumulativos: o maior exclui o menor.</li>
     <li>Só contam cursos feitos após o ingresso no cargo, exceto graduação e especialização na área.</li>
@@ -74,10 +91,27 @@
     <li>O adicional vale a partir da data do requerimento.</li>
    </ul>
   </div>
+  <form class="sim" id="simulador" aria-labelledby="sim-t">
+   <h2 id="sim-t">Quanto seu estudo pode render</h2>
+   <noscript><p>O simulador precisa de JavaScript. Os percentuais estão ao lado, e a ASDUC faz a conta com você pelo WhatsApp.</p></noscript>
+   <div class="campos">
+    <label>Seu nível<select id="s-nivel"><option value="III">III</option><option value="IV" selected>IV</option></select></label>
+    <label>Sua letra<select id="s-letra"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option><option value="4">E</option><option value="5">F</option><option value="6">G</option><option value="7">H</option><option value="8">I</option><option value="9">J</option></select></label>
+    <label class="cheio">O que você já concluiu<select id="s-form"><option value="60">60 horas de cursos</option><option value="180">180 horas de cursos</option><option value="360">360 horas de cursos</option><option value="720">720 horas de cursos</option><option value="920">920 horas de cursos</option><option value="1200">1.200 horas de cursos</option><option value="esp" selected>Especialização (360 horas)</option><option value="mes">Mestrado na área do cargo</option><option value="dou">Doutorado na área do cargo</option></select></label>
+   </div>
+   <div class="res" aria-live="polite">
+    <p id="s-nome"></p>
+    <p class="valor" id="s-valor"></p>
+    <p id="s-conta"></p>
+    <p id="s-nota"></p>
+   </div>
+   <a class="btn wa" id="s-wa" href="https://wa.me/556299298646">Conferir meu caso no WhatsApp</a>
+   <p class="mute">Estimativa com a tabela de vencimentos de janeiro de 2024, antes dos descontos. Não vale para quem está em estágio probatório. <a href="noticias/incentivo-a-profissionalizacao-ou-titulacao-qual-compensa-mais.html">Veja todas as regras</a>.</p>
+  </form>
  </div>
 </section>
 <section class="band" id="incentivo">
- <div class="wrap two">
+ <div class="wrap lado">
   <div>
    <h2>Adicional de Incentivo à Profissionalização</h2>
    <p>Previsto nos artigos 83 e 84 da Lei Complementar nº 011/1992 e no Decreto nº 1.040/2015, é concedido aos servidores da Prefeitura de Goiânia que investem em formação. Os certificados usados aqui também podem valer para o Adicional de Titulação.</p>
@@ -97,24 +131,25 @@
 </main>
 <footer class="band">
  <div class="wrap">
-  <img src="img/selo-180.png" alt="" width="88" height="88">
-  <div>
-   <p class="fname">ASDUC, Associação dos Educadores Sociais de Goiânia</p>
-   <p>asducgo@gmail.com<br>WhatsApp (62) 9929-8646</p>
-   <p>Juntos, podemos fazer a diferença.</p>
+  <div class="chamada">
+   <p class="grito">Juntos, podemos fazer a diferença</p>
+   <a class="btn claro" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Quero me filiar</a>
   </div>
-  <nav aria-label="Rodapé">
+  <div class="base">
+   <img src="img/selo-180.png" alt="" width="88" height="88">
+   <p><b>ASDUC, Associação dos Educadores Sociais de Goiânia</b><br><a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a><br><a href="https://wa.me/556299298646">WhatsApp (62) 9929-8646</a></p>
+   <nav aria-label="Rodapé">
    <a href="index.html">Início</a>
    <a href="quem-somos.html">Quem somos</a>
    <a href="direitos.html" aria-current="page">Nossos direitos</a>
    <a href="servicos.html">Serviços</a>
    <a href="noticias.html">Notícias</a>
    <a href="contato.html">Contato</a>
-  </nav>
+   </nav>
+  </div>
  </div>
 </footer>
-<div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="mbar"><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></div>
-<script src="assets/app.js?v=cc40c2ec"></script>
+<script src="assets/app.js?v=e96fa35a"></script>
 </body>
 </html>
