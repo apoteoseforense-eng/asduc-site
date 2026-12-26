@@ -317,6 +317,11 @@ button.btn{font-family:inherit;cursor:pointer}
  .natal .wrap>div{padding:28px var(--margem) 36px}
 }
 
+/* Texto corrido justificado. A hifenização (pt-BR) evita buracos entre as palavras em telas estreitas. */
+.texto :is(p,li),.artigo .lead,.lado p,.pautas p,.vals p,.missao,.capa p,.rules li,.steps2 li,.sim p.mute,#tabelas p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3;text-wrap:wrap}
+.steps2 b{text-align:left}
+.texto p,.artigo .lead{max-width:none}
+
 /* A corrente de pessoas se forma uma vez, ao abrir o Início. */
 @media(prefers-reduced-motion:no-preference){
  .corrente{animation:formar .9s var(--curva) both}
