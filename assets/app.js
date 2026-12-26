@@ -87,7 +87,7 @@
   if (mapa[h] && !document.getElementById(h.slice(1))) location.replace(mapa[h]);
 }
 
-// Abaixo-assinado. Envia para o Apps Script da ASDUC; sem endereço em data-coleta, só demonstra a tela seguinte.
+// Abaixo-assinado. Envia para o Apps Script da coleta; sem endereço em data-coleta, só demonstra a tela seguinte.
 {
   const form = document.getElementById('f-assina');
   if (form) {
