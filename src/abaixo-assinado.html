@@ -58,33 +58,37 @@
   <div>
    <h2>Assine e compartilhe</h2>
    <p>Educador Social, assine. Se você é da família, assine também, porque esse dinheiro faz diferença na sua casa. Depois, mande o link para os colegas e para os parentes.</p>
-   <p><a data-falta href="#assinar"><b>Ler o pedido ao Prefeito</b></a></p>
+   <p><a href="documentos/pedido-ao-prefeito.pdf"><b>Ler o pedido ao Prefeito</b></a></p>
    <p><a href="https://wa.me/556299298646?text=Ol%C3%A1%2C%20ASDUC%21%20Preciso%20de%20ajuda%20para%20assinar%20o%20abaixo-assinado."><b>Preciso de ajuda para assinar</b></a></p>
   </div>
   <div>
-   <form class="sim" id="f-assina" aria-labelledby="f-t">
+   <!-- data-coleta: endereço do Apps Script da ASDUC (termina em /exec). Vazio = demonstração. -->
+   <form class="sim" id="f-assina" data-coleta="" aria-labelledby="f-t">
     <h2 id="f-t">Sua assinatura</h2>
+    <p id="f-total" hidden></p>
     <div class="campos">
      <label class="cheio" for="f-nome">Nome completo<input id="f-nome" name="nome" autocomplete="name" required></label>
      <label class="cheio" for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" required></label>
      <label class="cheio" for="f-vinculo">Você é<select id="f-vinculo" name="vinculo" required><option value="">Escolha</option><option>Educador Social</option><option>Familiar de Educador Social</option></select></label>
     </div>
     <label class="aceite" for="f-aceite"><input id="f-aceite" type="checkbox" required><span>Tenho 18 anos ou mais, li o pedido ao Prefeito e autorizo a ASDUC a usar estes dados para registrar a minha assinatura e entregar o pedido à Prefeitura.</span></label>
+    <label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
     <button class="btn claro" type="submit">Assinar</button>
+    <p id="f-erro" role="alert"></p>
     <p class="mute">Você recebe um e-mail para confirmar. A assinatura só conta depois da confirmação.</p>
    </form>
    <div class="sim" id="f-ok" tabindex="-1" hidden>
     <h2>Falta confirmar</h2>
-    <p>Abra o seu e-mail e toque no link que enviamos. A sua assinatura entra na conta depois disso.</p>
+    <p id="f-aviso">Abra o seu e-mail e toque no link que enviamos. A sua assinatura entra na conta depois disso. Se não achar, olhe a caixa de spam.</p>
     <a class="btn wa" href="https://wa.me/?text=Apoie%20a%20mudan%C3%A7a%20de%20enquadramento%20dos%20Educadores%20Sociais%20de%20Goi%C3%A2nia%3A%20https%3A%2F%2Fwww.asduc.com.br%2Fabaixo-assinado.html">Mandar para um colega</a>
    </div>
    <details class="tab govbr">
     <summary>Reforce com a sua conta gov.br</summary>
     <p>Este passo é opcional. A assinatura gov.br confirma que foi você mesmo quem assinou e dá mais peso ao pedido.</p>
     <ol class="steps2 assina">
-     <li><b>Baixe o pedido ao Prefeito</b><div>É um arquivo PDF. Guarde sem alterar nada.<a class="btn dark" data-falta href="#assinar">Baixar o pedido</a></div></li>
+     <li><b>Baixe o pedido ao Prefeito</b><div>É um arquivo PDF. Guarde sem alterar nada.<a class="btn dark" href="documentos/pedido-ao-prefeito.pdf" download>Baixar o pedido</a></div></li>
      <li><b>Assine no site do governo</b><div>A conta precisa ser prata ou ouro. Escolha o arquivo, marque o lugar da assinatura, confirme com o código que chega no celular e baixe o arquivo assinado.<a class="btn dark" href="https://assinador.iti.br/">Abrir o assinador gov.br</a></div></li>
-     <li><b>Envie o arquivo assinado</b><div>Volte aqui e mande o PDF para a ASDUC.<a class="btn dark" data-falta href="#assinar">Enviar o PDF assinado</a></div></li>
+     <li><b>Envie o arquivo assinado</b><div>Abra o link do e-mail de confirmação que você recebeu da ASDUC. Lá tem o botão para mandar o PDF.</div></li>
     </ol>
    </details>
   </div>
@@ -96,9 +100,10 @@
   <ul class="rules">
    <li>Pedimos só nome, e-mail e o seu vínculo com a categoria. Quem usa o gov.br também envia o CPF, que vai dentro do arquivo assinado.</li>
    <li>Usamos esses dados só para conferir as assinaturas e entregar o pedido à Prefeitura. O e-mail não vai na lista entregue.</li>
+   <li>Os dados ficam na conta Google da ASDUC. Se você não confirmar o e-mail, apagamos tudo em 15 dias.</li>
    <li>Nenhum nome, e-mail ou CPF aparece neste site.</li>
    <li>A ASDUC nunca pede a sua senha do gov.br.</li>
-   <li>Para retirar a sua assinatura antes da entrega ou tirar dúvidas, escreva para <a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a>.</li>
+   <li>Para retirar a sua assinatura antes da entrega ou tirar dúvidas, use o link do e-mail de confirmação ou escreva para <a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a>.</li>
   </ul>
  </div>
 </section>

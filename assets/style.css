@@ -294,6 +294,10 @@ button.btn{font-family:inherit;cursor:pointer}
 
 .aceite{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;margin:24px 0;line-height:1.45}
 .aceite input{width:24px;height:24px;margin:0;accent-color:var(--yellow)}
+.isca{position:absolute;left:-9999px}
+#f-total{margin:0 0 20px;font-weight:700;color:var(--yellow)}
+#f-erro{margin:16px 0 0;font-weight:700;color:var(--yellow)}
+#f-erro:empty{display:none}
 #f-ok p{margin-bottom:24px}
 .govbr{background:var(--paper)}
 .govbr>:not(summary){margin:0 20px 20px}

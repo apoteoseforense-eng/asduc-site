@@ -87,14 +87,36 @@
   if (mapa[h] && !document.getElementById(h.slice(1))) location.replace(mapa[h]);
 }
 
-// Abaixo-assinado. PRÉVIA: mostra a tela seguinte, mas ainda não envia nem guarda nada.
+// Abaixo-assinado. Envia para o Apps Script da ASDUC; sem endereço em data-coleta, só demonstra a tela seguinte.
 {
   const form = document.getElementById('f-assina');
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const ok = document.getElementById('f-ok');
-    form.hidden = true;
-    ok.hidden = false;
-    ok.focus();
-  });
+  if (form) {
+    const $ = (id) => document.getElementById(id);
+    const coleta = form.dataset.coleta, botao = form.querySelector('button');
+    if (coleta) fetch(coleta + '?total=1').then((r) => r.json()).then(({ total }) => {
+      if (!(total > 0)) return;
+      $('f-total').textContent = total === 1 ? '1 pessoa já assinou' : `${total.toLocaleString('pt-BR')} pessoas já assinaram`;
+      $('f-total').hidden = false;
+    }).catch(() => {});
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('f-erro').textContent = '';
+      botao.disabled = true;
+      botao.textContent = 'Enviando...';
+      let r = { ok: true };
+      if (coleta) {
+        const dados = { ...Object.fromEntries(new FormData(form)), aceite: $('f-aceite').checked };
+        // Texto simples: o Apps Script não responde à consulta prévia (CORS) que o JSON exigiria.
+        r = await fetch(coleta, { method: 'POST', body: JSON.stringify(dados) }).then((x) => x.json())
+          .catch(() => ({ ok: false, erro: 'Não conseguimos registrar agora. Tente de novo em alguns minutos.' }));
+      }
+      botao.disabled = false;
+      botao.textContent = 'Assinar';
+      if (!r.ok) { $('f-erro').textContent = r.erro; return; }
+      if (r.espera) $('f-aviso').textContent = 'Recebemos muitas assinaturas hoje, e o seu e-mail de confirmação pode chegar só amanhã. A sua assinatura entra na conta depois que você tocar no link dele.';
+      form.hidden = true;
+      $('f-ok').hidden = false;
+      $('f-ok').focus();
+    });
+  }
 }
