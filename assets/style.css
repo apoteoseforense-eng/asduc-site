@@ -196,7 +196,7 @@ caption{text-align:left;font-weight:700;padding:16px 0 8px}
 .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .campos label{font-weight:700}
 .cheio{grid-column:1/-1}
-.campos select{display:block;width:100%;margin-top:8px;min-height:52px;padding:0 16px;font:17px var(--texto);color:var(--ink);background:var(--paper);border:2px solid var(--paper);border-radius:var(--raio)}
+.campos :is(select,input){display:block;width:100%;margin-top:8px;min-height:52px;padding:0 16px;font:17px var(--texto);color:var(--ink);background:var(--paper);border:2px solid var(--paper);border-radius:var(--raio)}
 .sim :focus-visible{outline-color:var(--yellow)}
 .res{margin:28px 0 24px}
 .res p{margin:0}
@@ -265,6 +265,42 @@ footer{background:var(--ink);color:var(--paper)}
  .mbar .btn{min-height:48px;padding:0 12px}
  body{padding-bottom:76px}
 }
+
+/* abaixo-assinado */
+.campanha{background:var(--green-escuro);color:var(--paper);padding:clamp(28px,3.4vw,48px) var(--margem)}
+.campanha .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.campanha .lead{margin:8px 0 0}
+.campanha :focus-visible{outline-color:currentColor}
+.abaixo h1{font-size:clamp(38px,5.6vw,76px);max-width:22ch}
+.abaixo .wrap{align-items:center}
+@media(max-width:860px){.abaixo .selo{display:none}}
+button.btn{font-family:inherit;cursor:pointer}
+.btn.vazado{border-color:currentColor}
+.btn.vazado:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.pedido{margin:0;max-width:58ch}
+.muda{margin-top:clamp(40px,5vw,72px)}
+.lado>p.lead{margin:0}
+.ganho{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,96px);margin-top:36px}
+.ganho h3{font-size:25px}
+.ganho .cmp{margin:16px 0 24px}
+.ganho .cmp div{grid-template-columns:minmax(0,1fr)}
+.mais{font-size:19px;margin:0}
+.mais b{display:block;font:400 clamp(40px,5vw,68px)/1.2 var(--display);color:var(--yellow)}
+.notas{border-top:1px solid var(--line-inv);padding-top:28px;color:var(--mute-inv)}
+.notas p{margin:0}
+.assina li{border-bottom-color:var(--line-forte);color:var(--ink)}
+.assina .btn{display:flex;width:fit-content;margin-top:16px}
+@media(max-width:860px){.ganho{grid-template-columns:minmax(0,1fr)}}
+
+.aceite{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;margin:24px 0;line-height:1.45}
+.aceite input{width:24px;height:24px;margin:0;accent-color:var(--yellow)}
+.isca{position:absolute;left:-9999px}
+#f-total{margin:0 0 20px;font-weight:700;color:var(--yellow)}
+#f-erro{margin:16px 0 0;font-weight:700;color:var(--yellow)}
+#f-erro:empty{display:none}
+#f-ok p{margin-bottom:24px}
+.govbr{background:var(--paper)}
+.govbr>:not(summary){margin:0 20px 20px}
 
 /* mensagem de Natal */
 .natal{background:var(--red);color:var(--paper);padding:0 var(--margem)}
