@@ -120,3 +120,16 @@
     });
   }
 }
+
+// gov.br: quem abre o assinador sem ter baixado o pedido recebe o arquivo junto
+{
+  const pdf = document.getElementById('g-pdf'), gov = document.getElementById('g-gov');
+  if (pdf && gov) {
+    let baixou = false;
+    pdf.addEventListener('click', () => {
+      baixou = true;
+      document.getElementById('g-ok').textContent = 'Pedido baixado. Procure pedido-ao-prefeito.pdf na pasta Downloads.';
+    });
+    gov.addEventListener('click', () => { if (!baixou) pdf.click(); });
+  }
+}

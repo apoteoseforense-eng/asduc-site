@@ -289,6 +289,8 @@ button.btn{font-family:inherit;cursor:pointer}
 .notas{border-top:1px solid var(--line-inv);padding-top:28px;color:var(--mute-inv)}
 .notas p{margin:0}
 .assina li{border-bottom-color:var(--line-forte);color:var(--ink)}
+.lado #g-ok{margin:12px 0 0;font-weight:700;text-align:left;hyphens:none}
+#g-ok:empty{display:none}
 .assina .btn{display:flex;width:fit-content;margin-top:16px}
 @media(max-width:860px){.ganho{grid-template-columns:minmax(0,1fr)}}
 
