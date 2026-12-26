@@ -329,3 +329,4 @@ button.btn{font-family:inherit;cursor:pointer}
  @keyframes formar{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.pautas .fonte{margin:16px 0 0;font-size:16px}
