@@ -17,6 +17,7 @@ MENU = [("index.html", "Início"), ("quem-somos.html", "Quem somos"),
         ("direitos.html", "Nossos direitos"), ("servicos.html", "Serviços"),
         ("noticias.html", "Notícias"), ("contato.html", "Contato")]
 FILIE = "https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform"
+ASSINE = "abaixo-assinado.html"
 WA = "https://wa.me/556299298646"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
@@ -81,6 +82,10 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
         for h, t in MENU)
     url = SITE + ("" if arquivo == "index.html" else arquivo)
     tt = "ASDUC Goiânia" if arquivo == "index.html" else f"{titulo} | ASDUC Goiânia"
+    # Na campanha, todas as páginas chamam para o abaixo-assinado; o Início já abre com ele.
+    faixa = "" if arquivo in ("index.html", ASSINE) else (
+        f'<a class="faixa" href="{root}{ASSINE}"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span>'
+        '<span class="ir">Assinar</span></a>\n')
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -110,11 +115,12 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="top" id="nav" aria-label="Principal">
 {nav}
+   <a class="btn assine" href="{root}{ASSINE}#assinar">Assine</a>
    <a class="btn dark" href="{FILIE}">Filie-se</a>
   </nav>
  </div>
 </header>
-<main id="conteudo">
+{faixa}<main id="conteudo">
 {conteudo}
 </main>
 <footer class="band">
@@ -128,11 +134,12 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
    <p><b>ASDUC, Associação dos Educadores Sociais de Goiânia</b><br><a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a><br><a href="{WA}">WhatsApp (62) 9929-8646</a></p>
    <nav aria-label="Rodapé">
 {nav}
+   <a href="{root}{ASSINE}">Abaixo-assinado</a>
    </nav>
   </div>
  </div>
 </footer>
-<div class="mbar"><a class="btn wa" href="{WA}">WhatsApp</a><a class="btn dark" href="{FILIE}">Filie-se</a></div>
+<div class="mbar"><a class="btn assine" href="{root}{ASSINE}#assinar">Assinar</a><a class="btn wa" href="{WA}">WhatsApp</a><a class="btn dark" href="{FILIE}">Filie-se</a></div>
 <script src="{root}{versao("assets/app.js")}"></script>
 </body>
 </html>
