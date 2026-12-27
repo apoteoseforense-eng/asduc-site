@@ -94,8 +94,8 @@
     const $ = (id) => document.getElementById(id);
     const coleta = form.dataset.coleta, botao = form.querySelector('button');
     if (coleta) fetch(coleta + '?total=1').then((r) => r.json()).then(({ total }) => {
-      if (!(total > 0)) return;
-      $('f-total').textContent = total === 1 ? '1 pessoa já assinou' : `${total.toLocaleString('pt-BR')} pessoas já assinaram`;
+      if (!(total >= 50)) return; // com poucas assinaturas, o número não aparece
+      $('f-total').textContent = `${total.toLocaleString('pt-BR')} pessoas já assinaram`;
       $('f-total').hidden = false;
     }).catch(() => {});
     form.addEventListener('submit', async (e) => {
