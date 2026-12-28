@@ -3,6 +3,29 @@
 // Parágrafo que começa com "## " vira subtítulo; com "- " vira item de lista.
 window.NOTICIAS = [
 {
+ data: "2026-12-28",
+ cor: "blue",
+ titulo: "Reabertura do abrigo Niso Prego fica para 2027",
+ resumo: "A obra do abrigo municipal de crianças, interditado desde 2024, ganhou prazo até 23 de abril, e a Prefeitura estuda gestão em parceria com uma OSC.",
+ texto: [
+  "Prezados Educadores Sociais,",
+  "A reforma do Residencial Professor Niso Prego, abrigo municipal para crianças afastadas da família por medida de proteção, vai terminar mais tarde. O novo prazo da obra é 23 de abril de 2027, segundo aditivo ao contrato publicado no Diário Oficial do Município em 3 de dezembro.",
+  "O motivo está na rede elétrica. Durante os serviços no telhado, foram encontrados problemas que exigiram um engenheiro eletricista e um novo projeto. O contrato agora vale até 3 de junho de 2027, e o valor continua em R$ 1,05 milhão.",
+  "## O que se sabe sobre a reabertura",
+  "- Capacidade: entre 50 e 60 crianças, segundo a SEMASDH.",
+  "- Público: crianças de 0 a 12 anos incompletos, encaminhadas por decisão judicial ou por órgãos de proteção, como o Conselho Tutelar.",
+  "- Gestão: a expectativa é de parceria entre a Prefeitura e uma Organização da Sociedade Civil (OSC). O modelo ainda passa por estudos técnicos, jurídicos e orçamentários, e nenhuma entidade foi escolhida.",
+  "- Até lá: as crianças seguem acolhidas em outras instituições, algumas delas com recursos da Prefeitura.",
+  "O abrigo está fechado desde 29 de fevereiro de 2024, quando a Justiça determinou a interdição em uma ação do Ministério Público. Em audiência na Câmara Municipal, em abril daquele ano, a falta de servidores apareceu entre os problemas da unidade. As notícias sobre o novo prazo não informam como será formada a equipe na reabertura.",
+  "## O que o ECA garante a quem está acolhido",
+  "O acolhimento é uma medida excepcional, usada quando não há como manter a criança com a família. O artigo 19 do ECA fixa dois prazos que valem para qualquer unidade, pública ou de OSC, e que ajudam no trabalho de quem acompanha as crianças todos os dias:",
+  "- A situação de cada criança ou adolescente deve ser reavaliada no máximo a cada três meses, com base em relatório da equipe interprofissional ou multidisciplinar.",
+  "- A permanência no acolhimento institucional não deve passar de 18 meses, salvo necessidade comprovada e fundamentada pela Justiça.",
+  "Fontes: Jornal Opção, 4 de dezembro de 2026; Diário de Goiás, 15 de junho de 2026; Câmara Municipal de Goiânia, 25 de abril de 2024; Estatuto da Criança e do Adolescente (Lei nº 8.069/1990), art. 19."
+ ],
+ link: ["Ler na fonte", "https://www.jornalopcao.com.br/infraestrutura/goiania-preve-reabrir-abrigo-niso-prego-em-2027-tera-capacidade-para-acolher-ate-60-criancas-902332/"]
+},
+{
  data: "2026-12-23",
  cor: "red",
  titulo: "Incentivo à Profissionalização ou Titulação: qual compensa mais?",
