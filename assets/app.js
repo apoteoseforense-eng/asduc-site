@@ -1,3 +1,29 @@
+// Letra e contraste. A escolha fica só neste navegador; o <head> a aplica antes de a página aparecer.
+{
+  const h = document.documentElement, $ = (id) => document.getElementById(id);
+  const menor = $('l-menor'), maior = $('l-maior'), contraste = $('l-contraste');
+  const letra = () => Number(h.dataset.letra || 1);
+  const mostrar = () => {
+    menor.setAttribute('aria-disabled', letra() === 1);
+    maior.setAttribute('aria-disabled', letra() === 3);
+    contraste.setAttribute('aria-pressed', 'contraste' in h.dataset);
+  };
+  const guardar = () => {
+    mostrar();
+    try { localStorage.setItem('asduc-leitura', JSON.stringify({ letra: letra(), contraste: 'contraste' in h.dataset })); } catch {}
+  };
+  const mudarLetra = (passo) => {
+    const n = Math.min(3, Math.max(1, letra() + passo));
+    if (n > 1) h.dataset.letra = n; else delete h.dataset.letra;
+    $('l-status').textContent = 'Letra em ' + [100, 125, 150][n - 1] + '%';
+    guardar();
+  };
+  menor.addEventListener('click', () => mudarLetra(-1));
+  maior.addEventListener('click', () => mudarLetra(1));
+  contraste.addEventListener('click', () => { h.toggleAttribute('data-contraste'); guardar(); });
+  mostrar();
+}
+
 // Menu do celular
 {
   const nav = document.getElementById('nav'), botao = document.getElementById('menu');
@@ -19,7 +45,8 @@
   if (campo) {
     const limpa = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const itens = [...document.querySelectorAll('.busc > li')].map((li) => [li, limpa(li.textContent)]);
-    const nada = document.getElementById('nada');
+    const nada = document.getElementById('nada'), achados = document.getElementById('achados');
+    let espera;
     campo.addEventListener('input', () => {
       const termo = limpa(campo.value);
       for (const [li, texto] of itens) li.hidden = !texto.includes(termo);
@@ -27,6 +54,12 @@
       for (const lista of document.querySelectorAll('.busc')) {
         lista.closest('section').hidden = !lista.querySelector(':scope > li:not([hidden])');
       }
+      // O leitor de tela diz quantos sobraram, depois que a pessoa para de digitar.
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        const n = itens.filter(([li]) => !li.hidden).length;
+        achados.textContent = !termo ? '' : n ? `${n} ${n === 1 ? 'resultado' : 'resultados'}` : nada.textContent;
+      }, 600);
     });
   }
 }
@@ -98,11 +131,34 @@
       $('f-total').textContent = `${total.toLocaleString('pt-BR')} pessoas já assinaram`;
       $('f-total').hidden = false;
     }).catch(() => {});
+    // Erros escritos ao lado de cada campo e lidos pelo leitor de tela, no lugar do balão do navegador, que some.
+    form.noValidate = true;
+    const falta = {
+      nome: () => 'Escreva o seu nome completo.',
+      email: (c) => c.value.trim() ? 'Confira o e-mail. Exemplo: nome@gmail.com' : 'Escreva o seu e-mail.',
+      vinculo: () => 'Escolha se você é Educador Social ou familiar.',
+      aceite: () => 'Marque esta caixa para assinar.',
+    };
+    const conferir = (id) => {
+      const campo = $('f-' + id), certo = campo.checkValidity();
+      $('e-' + id).textContent = certo ? '' : falta[id](campo);
+      if (certo) campo.removeAttribute('aria-invalid'); else campo.setAttribute('aria-invalid', 'true');
+      return certo;
+    };
+    for (const id in falta) {
+      $('f-' + id).addEventListener('input', () => { if ($('f-' + id).hasAttribute('aria-invalid')) conferir(id); });
+    }
+    let enviando = false;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (enviando) return;
       $('f-erro').textContent = '';
-      botao.disabled = true;
-      botao.textContent = 'Enviando...';
+      const errados = Object.keys(falta).filter((id) => !conferir(id));
+      if (errados.length) { $('f-' + errados[0]).focus(); return; }
+      // aria-disabled, e não disabled: o botão desativado perde o foco, e o leitor de tela se perde na página.
+      enviando = true;
+      botao.setAttribute('aria-disabled', 'true');
+      botao.textContent = $('f-status').textContent = 'Enviando...';
       let r = { ok: true };
       if (coleta) {
         const dados = { ...Object.fromEntries(new FormData(form)), aceite: $('f-aceite').checked };
@@ -110,8 +166,10 @@
         r = await fetch(coleta, { method: 'POST', body: JSON.stringify(dados) }).then((x) => x.json())
           .catch(() => ({ ok: false, erro: 'Não conseguimos registrar agora. Tente de novo em alguns minutos.' }));
       }
-      botao.disabled = false;
+      enviando = false;
+      botao.removeAttribute('aria-disabled');
       botao.textContent = 'Assinar';
+      $('f-status').textContent = '';
       if (!r.ok) { $('f-erro').textContent = r.erro; return; }
       if (r.espera) $('f-aviso').textContent = 'Recebemos muitas assinaturas hoje, e o seu e-mail de confirmação pode chegar só amanhã. A sua assinatura entra na conta depois que você tocar no link dele.';
       form.hidden = true;

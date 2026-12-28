@@ -16,11 +16,16 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=d653ab69">
+<link rel="stylesheet" href="assets/style.css?v=05d7ebd6">
+<script>{const h=document.documentElement;h.classList.add('js');try{const l=JSON.parse(localStorage.getItem('asduc-leitura'))||{};if(l.letra>1)h.dataset.letra=l.letra;if(l.contraste)h.dataset.contraste=''}catch{}}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="leitura" role="region" aria-label="Acessibilidade">
+ <button type="button" id="l-menor">Letra menor</button><button type="button" id="l-maior">Letra maior</button><button type="button" id="l-contraste" aria-pressed="false">Alto contraste</button>
+ <span class="oculto" id="l-status" role="status"></span>
+</div>
 <header>
  <div class="bar">
   <a class="brand" href="index.html"><img src="img/selo-180.png" alt="" width="52" height="52"><span><b>ASDUC</b><small>Educadores Sociais de Goiânia</small></span></a>
@@ -37,7 +42,7 @@
   </nav>
  </div>
 </header>
-<main id="conteudo">
+<main id="conteudo" tabindex="-1">
 <section class="campanha" aria-labelledby="camp">
  <div class="wrap">
   <div>
@@ -48,7 +53,7 @@
     <a class="btn vazado grande" href="abaixo-assinado.html">Ver o que muda</a>
    </div>
   </div>
-  <a class="folha" href="documentos/pedido-ao-prefeito.pdf"><img src="img/pedido-ao-prefeito.webp" alt="Ler o pedido ao Prefeito" width="909" height="1287"></a>
+  <a class="folha" href="documentos/pedido-ao-prefeito.pdf"><img src="img/pedido-ao-prefeito.webp" alt="Pedido ao Prefeito, em PDF" width="909" height="1287"></a>
  </div>
 </section>
 <section class="hero" id="inicio">
@@ -81,12 +86,12 @@
     <h3>Mudança de enquadramento</h3>
     <p>Hoje o Educador Social está na tabela de 30 horas dos servidores administrativos. Queremos um enquadramento à altura do trabalho que fazemos.</p>
     <dl class="cmp">
-     <div><dt>Administrativo de 40h, no topo da carreira</dt><dd>R$&nbsp;7.244,43</dd><i style="--w:1;--c:var(--paper)"></i></div>
-     <div><dt>Educador Social de 30h, no topo da carreira</dt><dd>R$&nbsp;2.955,10</dd><i style="--w:.408;--c:var(--yellow)"></i></div>
+     <div style="--w:1;--c:var(--paper)"><dt>Administrativo de 40h, no topo da carreira</dt><dd>R$&nbsp;7.244,43</dd></div>
+     <div style="--w:.408;--c:var(--yellow)"><dt>Educador Social de 30h, no topo da carreira</dt><dd>R$&nbsp;2.955,10</dd></div>
     </dl>
     <p class="fonte">Tabela de vencimentos de setembro de 2025, antes dos descontos.</p>
    </div>
-   <ul class="pautas3">
+   <ul role="list" class="pautas3">
     <li><h3>Plano de carreira próprio</h3><p>Uma carreira só nossa, que reconheça a natureza do trabalho do Educador Social, com progressão automática a cada dois anos.</p></li>
     <li><h3>Incentivo Funcional para quem está na ponta</h3><p>Para os servidores que trabalham nas unidades de atendimento da SEMASDH, incorporado à remuneração para efeito de férias, licença-prêmio por assiduidade, aposentadoria e disponibilidade.</p></li>
     <li><h3>Aposentadoria com tempo especial</h3><p>Idade e tempo de contribuição reduzidos para quem trabalha nos equipamentos públicos da SEMASDH.</p></li>
@@ -97,9 +102,9 @@
 <section class="band">
  <div class="wrap">
   <div class="headrow"><h2>Últimas notícias</h2><a class="btn" href="noticias.html">Ver todas as notícias</a></div>
-  <div class="capa"><a class="post" href="noticias/reabertura-do-abrigo-niso-prego-fica-para-2027.html"><time datetime="2026-12-28">28 de dezembro de 2026</time><div><h3>Reabertura do abrigo Niso Prego fica para 2027</h3><p>A obra do abrigo municipal de crianças, interditado desde 2024, ganhou prazo até 23 de abril, e a Prefeitura estuda gestão em parceria com uma OSC.</p></div></a>
-<a class="post" href="noticias/incentivo-a-profissionalizacao-ou-titulacao-qual-compensa-mais.html"><time datetime="2026-12-23">23 de dezembro de 2026</time><div><h3>Incentivo à Profissionalização ou Titulação: qual compensa mais?</h3><p>Comparamos os dois adicionais pagos a quem estuda: como funcionam, as vantagens de cada um e qual pedir em cada situação.</p></div></a>
-<a class="post" href="noticias/goiania-passa-a-pagar-aluguel-social-para-mulheres-em-situacao-de.html"><time datetime="2026-12-21">21 de dezembro de 2026</time><div><h3>Goiânia passa a pagar aluguel social para mulheres em situação de violência</h3><p>O auxílio de R$ 350 ou R$ 700 por mês é concedido pela SEMASDH a mulheres que precisam sair de casa por causa da violência doméstica.</p></div></a></div>
+  <div class="capa"><div class="post"><time datetime="2026-12-28">28 de dezembro de 2026</time><h3><a href="noticias/reabertura-do-abrigo-niso-prego-fica-para-2027.html">Reabertura do abrigo Niso Prego fica para 2027</a></h3><p>A obra do abrigo municipal de crianças, interditado desde 2024, ganhou prazo até 23 de abril, e a Prefeitura estuda gestão em parceria com uma OSC.</p></div>
+<div class="post"><time datetime="2026-12-23">23 de dezembro de 2026</time><h3><a href="noticias/incentivo-a-profissionalizacao-ou-titulacao-qual-compensa-mais.html">Incentivo à Profissionalização ou Titulação: qual compensa mais?</a></h3><p>Comparamos os dois adicionais pagos a quem estuda: como funcionam, as vantagens de cada um e qual pedir em cada situação.</p></div>
+<div class="post"><time datetime="2026-12-21">21 de dezembro de 2026</time><h3><a href="noticias/goiania-passa-a-pagar-aluguel-social-para-mulheres-em-situacao-de.html">Goiânia passa a pagar aluguel social para mulheres em situação de violência</a></h3><p>O auxílio de R$ 350 ou R$ 700 por mês é concedido pela SEMASDH a mulheres que precisam sair de casa por causa da violência doméstica.</p></div></div>
  </div>
 </section>
 
@@ -125,7 +130,7 @@
   </div>
  </div>
 </footer>
-<div class="mbar"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></div>
-<script src="assets/app.js?v=b53096a0"></script>
+<nav class="mbar" aria-label="Atalhos"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></nav>
+<script src="assets/app.js?v=1bf80f52"></script>
 </body>
 </html>

@@ -25,4 +25,8 @@ Para publicar uma notícia nova, copie um bloco em `noticias.js` e troque data, 
 
 As tabelas de vencimentos ficam em `src/direitos.html`. O simulador de adicionais lê os valores dessa tabela (`#t30`): ao atualizar a tabela, ele se atualiza sozinho. Os percentuais e regras do simulador ficam em `assets/app.js`.
 
+## Acessibilidade
+
+O topo de todas as páginas tem os botões Letra menor, Letra maior e Alto contraste (`#l-*` em `assets/app.js`, estilos no fim do `style.css`). Ao mudar o site: tamanhos de letra em `rem`, não em `px`, para a ampliação funcionar; imagem com conteúdo precisa de `alt`; documento em PDF que a pessoa precisa ler deve ter o texto também na página.
+
 `COMO-PUBLICAR.md` tem o passo a passo do GitHub Pages e do domínio.
