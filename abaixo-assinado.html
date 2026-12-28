@@ -16,7 +16,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=77f6fd63">
+<link rel="stylesheet" href="assets/style.css?v=d653ab69">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -109,9 +109,10 @@
     <div class="campos">
      <label class="cheio" for="f-nome">Nome completo<input id="f-nome" name="nome" autocomplete="name" required></label>
      <label class="cheio" for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+     <label class="cheio" for="f-celular">Celular com WhatsApp (opcional)<input id="f-celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(62) 90000-0000" aria-describedby="f-cel-uso"><small id="f-cel-uso">Só para falar com você sobre este abaixo-assinado, como lembrar de confirmar.</small></label>
      <label class="cheio" for="f-vinculo">Você é<select id="f-vinculo" name="vinculo" required><option value="">Escolha</option><option>Educador Social</option><option>Familiar de Educador Social</option></select></label>
     </div>
-    <label class="aceite" for="f-aceite"><input id="f-aceite" type="checkbox" required><span>Tenho 18 anos ou mais, li o pedido ao Prefeito e autorizo a ASDUC a usar estes dados para registrar a minha assinatura e entregar o pedido à Prefeitura.</span></label>
+    <label class="aceite" for="f-aceite"><input id="f-aceite" type="checkbox" required><span>Tenho 18 anos ou mais, li o pedido ao Prefeito e autorizo a ASDUC a usar estes dados para registrar a minha assinatura e entregar o pedido à Prefeitura. Se eu informar o celular, a ASDUC pode me chamar no WhatsApp sobre este abaixo-assinado.</span></label>
     <label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
     <button class="btn claro" type="submit">Assinar</button>
     <p id="f-erro" role="alert"></p>
@@ -129,11 +130,11 @@
  <div class="wrap lado">
   <h2>Seus dados</h2>
   <ul class="rules">
-   <li>Pedimos só nome, e-mail e o seu vínculo com a categoria. Quem escolher reforçar com o gov.br, que é opcional, também envia o CPF, que vai dentro do arquivo assinado.</li>
-   <li>Usamos esses dados só para conferir as assinaturas e entregar o pedido à Prefeitura. O e-mail não vai na lista entregue.</li>
+   <li>Pedimos nome, e-mail e o seu vínculo com a categoria. O celular é opcional e serve só para falar com você sobre este abaixo-assinado. Quem escolher reforçar com o gov.br, que é opcional, também envia o CPF, que vai dentro do arquivo assinado.</li>
+   <li>Usamos esses dados só para conferir as assinaturas e entregar o pedido à Prefeitura. O e-mail e o celular não vão na lista entregue.</li>
    <li>Os dados ficam no Google Drive da pessoa responsável pela campanha, não na conta oficial da ASDUC. A ASDUC responde pelo uso deles.</li>
-   <li>Se você não confirmar o e-mail, apagamos tudo em 15 dias.</li>
-   <li>Nenhum nome, e-mail ou CPF aparece neste site.</li>
+   <li>Se você não confirmar, mandamos até três lembretes por e-mail. Sem a confirmação, apagamos tudo em 15 dias.</li>
+   <li>Nenhum nome, e-mail, celular ou CPF aparece neste site.</li>
    <li>A ASDUC nunca pede a sua senha do gov.br.</li>
    <li>Para retirar a sua assinatura antes da entrega ou tirar dúvidas, use o link do e-mail de confirmação ou escreva para <a href="mailto:asducgo@gmail.com">asducgo@gmail.com</a>.</li>
   </ul>
