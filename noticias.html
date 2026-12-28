@@ -16,11 +16,16 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=d653ab69">
+<link rel="stylesheet" href="assets/style.css?v=05d7ebd6">
+<script>{const h=document.documentElement;h.classList.add('js');try{const l=JSON.parse(localStorage.getItem('asduc-leitura'))||{};if(l.letra>1)h.dataset.letra=l.letra;if(l.contraste)h.dataset.contraste=''}catch{}}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="leitura" role="region" aria-label="Acessibilidade">
+ <button type="button" id="l-menor">Letra menor</button><button type="button" id="l-maior">Letra maior</button><button type="button" id="l-contraste" aria-pressed="false">Alto contraste</button>
+ <span class="oculto" id="l-status" role="status"></span>
+</div>
 <header>
  <div class="bar">
   <a class="brand" href="index.html"><img src="img/selo-180.png" alt="" width="52" height="52"><span><b>ASDUC</b><small>Educadores Sociais de Goiânia</small></span></a>
@@ -37,8 +42,8 @@
   </nav>
  </div>
 </header>
-<a class="faixa" href="abaixo-assinado.html"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span><span class="ir">Assinar</span></a>
-<main id="conteudo">
+<aside aria-label="Campanha"><a class="faixa" href="abaixo-assinado.html"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span><span class="ir">Assinar</span></a></aside>
+<main id="conteudo" tabindex="-1">
 <section class="pagehead blue">
  <div class="wrap">
   <div>
@@ -48,43 +53,44 @@
   <div class="busca">
    <label for="busca">Procure uma notícia</label>
    <input id="busca" type="search" placeholder="Ex.: titulação, carreira, SEMASDH" autocomplete="off">
+   <p class="oculto" id="achados" role="status"></p>
   </div>
  </div>
 </section>
-<p class="wrap nada" id="nada" role="status" hidden>Nenhuma notícia com esse termo. Tente uma palavra mais curta.</p>
+<p class="wrap nada" id="nada" hidden>Nenhuma notícia com esse termo. Tente uma palavra mais curta.</p>
 <div id="noticias">
 <section class="band ano">
  <div class="wrap lado">
   <h2>2026</h2>
-  <ul class="lista busc">
-<li><a class="post" href="noticias/reabertura-do-abrigo-niso-prego-fica-para-2027.html"><time datetime="2026-12-28">28 de dezembro de 2026</time><div><h3>Reabertura do abrigo Niso Prego fica para 2027</h3><p>A obra do abrigo municipal de crianças, interditado desde 2024, ganhou prazo até 23 de abril, e a Prefeitura estuda gestão em parceria com uma OSC.</p></div></a></li>
-<li><a class="post" href="noticias/incentivo-a-profissionalizacao-ou-titulacao-qual-compensa-mais.html"><time datetime="2026-12-23">23 de dezembro de 2026</time><div><h3>Incentivo à Profissionalização ou Titulação: qual compensa mais?</h3><p>Comparamos os dois adicionais pagos a quem estuda: como funcionam, as vantagens de cada um e qual pedir em cada situação.</p></div></a></li>
-<li><a class="post" href="noticias/goiania-passa-a-pagar-aluguel-social-para-mulheres-em-situacao-de.html"><time datetime="2026-12-21">21 de dezembro de 2026</time><div><h3>Goiânia passa a pagar aluguel social para mulheres em situação de violência</h3><p>O auxílio de R$ 350 ou R$ 700 por mês é concedido pela SEMASDH a mulheres que precisam sair de casa por causa da violência doméstica.</p></div></a></li>
-<li><a class="post" href="noticias/asduc-define-as-pautas-dos-educadores-sociais-de-goiania.html"><time datetime="2026-12-15">15 de dezembro de 2026</time><div><h3>ASDUC define as pautas dos Educadores Sociais de Goiânia</h3><p>Mudança de enquadramento, plano de carreira próprio, Incentivo Funcional para quem está na ponta e aposentadoria com tempo especial.</p></div></a></li>
-<li><a class="post" href="noticias/regulamentacao-da-profissao-de-educador-social-esta-parada-no-senado.html"><time datetime="2026-12-15">15 de dezembro de 2026</time><div><h3>Regulamentação da profissão de educador social está parada no Senado há dois anos</h3><p>O PL 2941/2019 voltou ao Senado em novembro de 2023 e ainda espera um relator na Comissão de Constituição e Justiça.</p></div></a></li>
-<li><a class="post" href="noticias/goiania-anuncia-novas-vagas-de-acolhimento-para-idosos-e-servicos-de.html"><time datetime="2026-12-15">15 de dezembro de 2026</time><div><h3>Goiânia anuncia novas vagas de acolhimento para idosos e serviços de inclusão</h3><p>SEMASDH abre chamamentos para 70 vagas de acolhimento de idosos e para uma Central de Libras, e regulamenta a carteira do autista.</p></div></a></li>
+  <ul role="list" class="lista busc">
+<li><div class="post"><time datetime="2026-12-28">28 de dezembro de 2026</time><h3><a href="noticias/reabertura-do-abrigo-niso-prego-fica-para-2027.html">Reabertura do abrigo Niso Prego fica para 2027</a></h3><p>A obra do abrigo municipal de crianças, interditado desde 2024, ganhou prazo até 23 de abril, e a Prefeitura estuda gestão em parceria com uma OSC.</p></div></li>
+<li><div class="post"><time datetime="2026-12-23">23 de dezembro de 2026</time><h3><a href="noticias/incentivo-a-profissionalizacao-ou-titulacao-qual-compensa-mais.html">Incentivo à Profissionalização ou Titulação: qual compensa mais?</a></h3><p>Comparamos os dois adicionais pagos a quem estuda: como funcionam, as vantagens de cada um e qual pedir em cada situação.</p></div></li>
+<li><div class="post"><time datetime="2026-12-21">21 de dezembro de 2026</time><h3><a href="noticias/goiania-passa-a-pagar-aluguel-social-para-mulheres-em-situacao-de.html">Goiânia passa a pagar aluguel social para mulheres em situação de violência</a></h3><p>O auxílio de R$ 350 ou R$ 700 por mês é concedido pela SEMASDH a mulheres que precisam sair de casa por causa da violência doméstica.</p></div></li>
+<li><div class="post"><time datetime="2026-12-15">15 de dezembro de 2026</time><h3><a href="noticias/asduc-define-as-pautas-dos-educadores-sociais-de-goiania.html">ASDUC define as pautas dos Educadores Sociais de Goiânia</a></h3><p>Mudança de enquadramento, plano de carreira próprio, Incentivo Funcional para quem está na ponta e aposentadoria com tempo especial.</p></div></li>
+<li><div class="post"><time datetime="2026-12-15">15 de dezembro de 2026</time><h3><a href="noticias/regulamentacao-da-profissao-de-educador-social-esta-parada-no-senado.html">Regulamentação da profissão de educador social está parada no Senado há dois anos</a></h3><p>O PL 2941/2019 voltou ao Senado em novembro de 2023 e ainda espera um relator na Comissão de Constituição e Justiça.</p></div></li>
+<li><div class="post"><time datetime="2026-12-15">15 de dezembro de 2026</time><h3><a href="noticias/goiania-anuncia-novas-vagas-de-acolhimento-para-idosos-e-servicos-de.html">Goiânia anuncia novas vagas de acolhimento para idosos e serviços de inclusão</a></h3><p>SEMASDH abre chamamentos para 70 vagas de acolhimento de idosos e para uma Central de Libras, e regulamenta a carteira do autista.</p></div></li>
   </ul>
  </div>
 </section>
 <section class="band ano cinza">
  <div class="wrap lado">
   <h2>2024</h2>
-  <ul class="lista busc">
-<li><a class="post" href="noticias/adicional-de-ate-40-sobre-o-vencimento.html"><time datetime="2024-01-19">19 de janeiro de 2024</time><div><h3>Adicional de até 40% sobre o vencimento</h3><p>Como obter o Adicional de Titulação, Formação e Aperfeiçoamento, com requisitos, percentuais e documentos.</p></div></a></li>
-<li><a class="post" href="noticias/reflexao-sobre-as-disparidades-entre-as-tabelas-de-30-e-40-horas.html"><time datetime="2024-01-12">12 de janeiro de 2024</time><div><h3>Reflexão sobre as disparidades entre as tabelas de 30 e 40 horas</h3><p>O Educador Social no nível mais alto recebe R$ 2.609,55; o servidor administrativo de 40 horas, R$ 6.397,31.</p></div></a></li>
+  <ul role="list" class="lista busc">
+<li><div class="post"><time datetime="2024-01-19">19 de janeiro de 2024</time><h3><a href="noticias/adicional-de-ate-40-sobre-o-vencimento.html">Adicional de até 40% sobre o vencimento</a></h3><p>Como obter o Adicional de Titulação, Formação e Aperfeiçoamento, com requisitos, percentuais e documentos.</p></div></li>
+<li><div class="post"><time datetime="2024-01-12">12 de janeiro de 2024</time><h3><a href="noticias/reflexao-sobre-as-disparidades-entre-as-tabelas-de-30-e-40-horas.html">Reflexão sobre as disparidades entre as tabelas de 30 e 40 horas</a></h3><p>O Educador Social no nível mais alto recebe R$ 2.609,55; o servidor administrativo de 40 horas, R$ 6.397,31.</p></div></li>
   </ul>
  </div>
 </section>
 <section class="band ano">
  <div class="wrap lado">
   <h2>2023</h2>
-  <ul class="lista busc">
-<li><a class="post" href="noticias/a-importancia-da-uniao-na-luta-por-melhores-condicoes.html"><time datetime="2023-09-21">21 de setembro de 2023</time><div><h3>A importância da união na luta por melhores condições</h3><p>Unidos, temos mais força para reivindicar melhores condições de trabalho, renda e benefícios.</p></div></a></li>
-<li><a class="post" href="noticias/parabens-bravos-educadores-sociais.html"><time datetime="2023-09-19">19 de setembro de 2023</time><div><h3>Parabéns, bravos Educadores Sociais!</h3><p>19 de setembro, Dia do Educador Social: uma homenagem a quem transforma vidas.</p></div></a></li>
-<li><a class="post" href="noticias/a-busca-pelo-aperfeicoamento-pessoal.html"><time datetime="2023-09-15">15 de setembro de 2023</time><div><h3>A busca pelo aperfeiçoamento pessoal</h3><p>Um compromisso com a excelência profissional: aprendizado contínuo, autoconhecimento, metas claras e persistência.</p></div></a></li>
-<li><a class="post" href="noticias/gestao-financeira-pessoal-e-investimento-a-longo-prazo.html"><time datetime="2023-09-05">5 de setembro de 2023</time><div><h3>Gestão financeira pessoal e investimento a longo prazo</h3><p>Orçamento, reserva de emergência, redução de dívidas e investimento com disciplina.</p></div></a></li>
-<li><a class="post" href="noticias/adicional-de-incentivo-a-profissionalizacao.html"><time datetime="2023-08-01">1 de agosto de 2023</time><div><h3>Adicional de Incentivo à Profissionalização</h3><p>Passo a passo para o benefício previsto na Lei Complementar nº 011/1992 e no Decreto nº 1.040/2015.</p></div></a></li>
-<li><a class="post" href="noticias/manual-de-padronizacao-dos-atos-oficiais.html"><time datetime="2023-07-27">27 de julho de 2023</time><div><h3>Manual de Padronização dos Atos Oficiais</h3><p>O manual da Procuradoria-Geral do Município para elaborar documentos oficiais, disponível para download.</p></div></a></li>
+  <ul role="list" class="lista busc">
+<li><div class="post"><time datetime="2023-09-21">21 de setembro de 2023</time><h3><a href="noticias/a-importancia-da-uniao-na-luta-por-melhores-condicoes.html">A importância da união na luta por melhores condições</a></h3><p>Unidos, temos mais força para reivindicar melhores condições de trabalho, renda e benefícios.</p></div></li>
+<li><div class="post"><time datetime="2023-09-19">19 de setembro de 2023</time><h3><a href="noticias/parabens-bravos-educadores-sociais.html">Parabéns, bravos Educadores Sociais!</a></h3><p>19 de setembro, Dia do Educador Social: uma homenagem a quem transforma vidas.</p></div></li>
+<li><div class="post"><time datetime="2023-09-15">15 de setembro de 2023</time><h3><a href="noticias/a-busca-pelo-aperfeicoamento-pessoal.html">A busca pelo aperfeiçoamento pessoal</a></h3><p>Um compromisso com a excelência profissional: aprendizado contínuo, autoconhecimento, metas claras e persistência.</p></div></li>
+<li><div class="post"><time datetime="2023-09-05">5 de setembro de 2023</time><h3><a href="noticias/gestao-financeira-pessoal-e-investimento-a-longo-prazo.html">Gestão financeira pessoal e investimento a longo prazo</a></h3><p>Orçamento, reserva de emergência, redução de dívidas e investimento com disciplina.</p></div></li>
+<li><div class="post"><time datetime="2023-08-01">1 de agosto de 2023</time><h3><a href="noticias/adicional-de-incentivo-a-profissionalizacao.html">Adicional de Incentivo à Profissionalização</a></h3><p>Passo a passo para o benefício previsto na Lei Complementar nº 011/1992 e no Decreto nº 1.040/2015.</p></div></li>
+<li><div class="post"><time datetime="2023-07-27">27 de julho de 2023</time><h3><a href="noticias/manual-de-padronizacao-dos-atos-oficiais.html">Manual de Padronização dos Atos Oficiais</a></h3><p>O manual da Procuradoria-Geral do Município para elaborar documentos oficiais, disponível para download.</p></div></li>
   </ul>
  </div>
 </section>
@@ -121,7 +127,7 @@
   </div>
  </div>
 </footer>
-<div class="mbar"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></div>
-<script src="assets/app.js?v=b53096a0"></script>
+<nav class="mbar" aria-label="Atalhos"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></nav>
+<script src="assets/app.js?v=1bf80f52"></script>
 </body>
 </html>

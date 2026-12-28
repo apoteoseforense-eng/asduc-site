@@ -16,11 +16,16 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=d653ab69">
+<link rel="stylesheet" href="assets/style.css?v=05d7ebd6">
+<script>{const h=document.documentElement;h.classList.add('js');try{const l=JSON.parse(localStorage.getItem('asduc-leitura'))||{};if(l.letra>1)h.dataset.letra=l.letra;if(l.contraste)h.dataset.contraste=''}catch{}}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="leitura" role="region" aria-label="Acessibilidade">
+ <button type="button" id="l-menor">Letra menor</button><button type="button" id="l-maior">Letra maior</button><button type="button" id="l-contraste" aria-pressed="false">Alto contraste</button>
+ <span class="oculto" id="l-status" role="status"></span>
+</div>
 <header>
  <div class="bar">
   <a class="brand" href="index.html"><img src="img/selo-180.png" alt="" width="52" height="52"><span><b>ASDUC</b><small>Educadores Sociais de Goiânia</small></span></a>
@@ -37,8 +42,8 @@
   </nav>
  </div>
 </header>
-<a class="faixa" href="abaixo-assinado.html"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span><span class="ir">Assinar</span></a>
-<main id="conteudo">
+<aside aria-label="Campanha"><a class="faixa" href="abaixo-assinado.html"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span><span class="ir">Assinar</span></a></aside>
+<main id="conteudo" tabindex="-1">
 <section class="pagehead yellow">
  <div class="wrap">
   <div>
@@ -54,8 +59,8 @@
    <p>Os Educadores Sociais estão vinculados à tabela de 30 horas da Lei nº 357/2022, consideravelmente defasada em relação à tabela de 40 horas dos demais servidores administrativos. Essa disparidade não reflete a importância e a complexidade do nosso trabalho.</p>
   </div>
   <dl class="cmp">
-   <div><dt>Servidor administrativo, letra J, nível VI, 40h</dt><dd>R$&nbsp;7.244,43</dd><i style="--w:1;--c:var(--ink)"></i></div>
-   <div><dt>Educador Social, letra J, nível IV, 30h</dt><dd>R$&nbsp;2.955,10</dd><i style="--w:.408;--c:var(--red)"></i></div>
+   <div style="--w:1;--c:var(--ink)"><dt>Servidor administrativo, letra J, nível VI, 40h</dt><dd>R$&nbsp;7.244,43</dd></div>
+   <div style="--w:.408;--c:var(--red)"><dt>Educador Social, letra J, nível IV, 30h</dt><dd>R$&nbsp;2.955,10</dd></div>
   </dl>
   <p class="mute">Tabela de vencimentos de setembro de 2025 (Decreto nº 103/2026), antes dos descontos. O vale-alimentação de R$ 400 é pago só aos níveis V e VI, de 8 horas diárias.</p>
   <details class="tab">
@@ -101,7 +106,7 @@
     <label>Sua letra<select id="s-letra"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option><option value="4">E</option><option value="5">F</option><option value="6">G</option><option value="7">H</option><option value="8">I</option><option value="9">J</option></select></label>
     <label class="cheio">O que você já concluiu<select id="s-form"><option value="60">60 horas de cursos</option><option value="180">180 horas de cursos</option><option value="360">360 horas de cursos</option><option value="720">720 horas de cursos</option><option value="920">920 horas de cursos</option><option value="1200">1.200 horas de cursos</option><option value="esp" selected>Especialização (360 horas)</option><option value="mes">Mestrado na área do cargo</option><option value="dou">Doutorado na área do cargo</option></select></label>
    </div>
-   <div class="res" aria-live="polite">
+   <div class="res" aria-live="polite" aria-atomic="true">
     <p id="s-nome"></p>
     <p class="valor" id="s-valor"></p>
     <p id="s-conta"></p>
@@ -120,7 +125,7 @@
    <p><a href="noticias/adicional-de-incentivo-a-profissionalizacao.html"><b>Ler o passo a passo completo</b></a></p>
    <p><a href="noticias/incentivo-a-profissionalizacao-ou-titulacao-qual-compensa-mais.html"><b>Comparar os dois adicionais e ver qual compensa mais</b></a></p>
   </div>
-  <ol class="steps2">
+  <ol role="list" class="steps2">
    <li><b>Escolha um curso elegível</b>Capacitações, treinamentos ou especializações ligados à sua área, em instituições credenciadas.</li>
    <li><b>Conclua o curso</b>Esteja regularmente matriculado e acompanhe as atividades até receber o certificado.</li>
    <li><b>Reúna a comprovação</b>Certificado ou diploma emitido pela instituição de ensino.</li>
@@ -152,7 +157,7 @@
   </div>
  </div>
 </footer>
-<div class="mbar"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></div>
-<script src="assets/app.js?v=b53096a0"></script>
+<nav class="mbar" aria-label="Atalhos"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></nav>
+<script src="assets/app.js?v=1bf80f52"></script>
 </body>
 </html>

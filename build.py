@@ -19,6 +19,9 @@ MENU = [("index.html", "Início"), ("quem-somos.html", "Quem somos"),
 FILIE = "https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform"
 ASSINE = "abaixo-assinado.html"
 WA = "https://wa.me/556299298646"
+# Aplica a letra e o contraste escolhidos antes de a página aparecer. Os botões ficam em assets/app.js.
+LEITURA = ("{const h=document.documentElement;h.classList.add('js');try{const l=JSON.parse(localStorage.getItem('asduc-leitura'))||{};"
+           "if(l.letra>1)h.dataset.letra=l.letra;if(l.contraste)h.dataset.contraste=''}catch{}}")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
 
@@ -41,13 +44,14 @@ def data_br(d):
 
 
 def tabela(linhas):
+    # Os role repetem o papel de cada parte porque, no celular, o CSS desmonta a tabela e o leitor de tela a perderia.
     cel = [[c.strip() for c in l.strip("| ").split("|")] for l in linhas]
-    cab = "".join(f'<th scope="col">{e(c)}</th>' for c in cel[0])
+    cab = "".join(f'<th scope="col" role="columnheader">{e(c)}</th>' for c in cel[0])
     corpo_t = "".join(
-        f'<tr><th scope="row">{e(r[0])}</th>'
-        + "".join(f'<td data-t="{e(t)}">{e(c)}</td>' for t, c in zip(cel[0][1:], r[1:])) + "</tr>"
+        f'<tr role="row"><th scope="row" role="rowheader">{e(r[0])}</th>'
+        + "".join(f'<td role="cell" data-t="{e(t)}">{e(c)}</td>' for t, c in zip(cel[0][1:], r[1:])) + "</tr>"
         for r in cel[1:])
-    return f'<table class="comp"><thead><tr>{cab}</tr></thead><tbody>{corpo_t}</tbody></table>'
+    return f'<table class="comp" role="table"><thead role="rowgroup"><tr role="row">{cab}</tr></thead><tbody role="rowgroup">{corpo_t}</tbody></table>'
 
 
 def corpo(linhas):
@@ -84,8 +88,8 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
     tt = "ASDUC Goiânia" if arquivo == "index.html" else f"{titulo} | ASDUC Goiânia"
     # Na campanha, todas as páginas chamam para o abaixo-assinado; o Início já abre com ele.
     faixa = "" if arquivo in ("index.html", ASSINE) else (
-        f'<a class="faixa" href="{root}{ASSINE}"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span>'
-        '<span class="ir">Assinar</span></a>\n')
+        f'<aside aria-label="Campanha"><a class="faixa" href="{root}{ASSINE}"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span>'
+        '<span class="ir">Assinar</span></a></aside>\n')
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -105,10 +109,15 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
 <link rel="preload" href="{root}assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}{versao("assets/style.css")}">
+<script>{LEITURA}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="leitura" role="region" aria-label="Acessibilidade">
+ <button type="button" id="l-menor">Letra menor</button><button type="button" id="l-maior">Letra maior</button><button type="button" id="l-contraste" aria-pressed="false">Alto contraste</button>
+ <span class="oculto" id="l-status" role="status"></span>
+</div>
 <header>
  <div class="bar">
   <a class="brand" href="{root}index.html"><img src="{root}img/selo-180.png" alt="" width="52" height="52"><span><b>ASDUC</b><small>Educadores Sociais de Goiânia</small></span></a>
@@ -120,7 +129,7 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
   </nav>
  </div>
 </header>
-{faixa}<main id="conteudo">
+{faixa}<main id="conteudo" tabindex="-1">
 {conteudo}
 </main>
 <footer class="band">
@@ -139,7 +148,7 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
   </div>
  </div>
 </footer>
-<div class="mbar"><a class="btn assine" href="{root}{ASSINE}#assinar">Assinar</a><a class="btn wa" href="{WA}">WhatsApp</a><a class="btn dark" href="{FILIE}">Filie-se</a></div>
+<nav class="mbar" aria-label="Atalhos"><a class="btn assine" href="{root}{ASSINE}#assinar">Assinar</a><a class="btn wa" href="{WA}">WhatsApp</a><a class="btn dark" href="{FILIE}">Filie-se</a></nav>
 <script src="{root}{versao("assets/app.js")}"></script>
 </body>
 </html>
@@ -147,9 +156,9 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
 
 
 def cartao(n, root="", tag="h3"):
-    return (f'<a class="post" href="{root}noticias/{n["slug"]}.html">'
-            f'<time datetime="{e(n["data"])}">{data_br(n["data"])}</time>'
-            f'<div><{tag}>{e(n["titulo"])}</{tag}><p>{e(n["resumo"])}</p></div></a>')
+    # Só o título é link (o CSS estende a área de clique): o leitor de tela não lê o resumo inteiro como nome do link.
+    return (f'<div class="post"><time datetime="{e(n["data"])}">{data_br(n["data"])}</time>'
+            f'<{tag}><a href="{root}noticias/{n["slug"]}.html">{e(n["titulo"])}</a></{tag}><p>{e(n["resumo"])}</p></div>')
 
 
 def por_ano(noticias):
@@ -158,7 +167,7 @@ def por_ano(noticias):
     for i, ano in enumerate(sorted({n["data"][:4] for n in noticias}, reverse=True)):
         itens = "\n".join(f"<li>{cartao(n)}</li>" for n in noticias if n["data"][:4] == ano)
         out.append(f'<section class="band ano{" cinza" if i % 2 else ""}">\n <div class="wrap lado">\n  <h2>{ano}</h2>\n'
-                   f'  <ul class="lista busc">\n{itens}\n  </ul>\n </div>\n</section>')
+                   f'  <ul role="list" class="lista busc">\n{itens}\n  </ul>\n </div>\n</section>')
     return "\n".join(out)
 
 
@@ -209,7 +218,7 @@ def main():
 <section class="band cinza">
  <div class="wrap lado">
   <h2>Leia também</h2>
-  <ul class="lista">{"".join(f"<li>{cartao(m, '../')}</li>" for m in outras)}</ul>
+  <ul role="list" class="lista">{"".join(f"<li>{cartao(m, '../')}</li>" for m in outras)}</ul>
  </div>
 </section>"""
         open(arq, "w", encoding="utf-8").write(layout(arq, n["titulo"], n["resumo"], c, root="../", ativo="noticias.html"))

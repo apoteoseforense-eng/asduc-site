@@ -16,11 +16,16 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=d653ab69">
+<link rel="stylesheet" href="assets/style.css?v=05d7ebd6">
+<script>{const h=document.documentElement;h.classList.add('js');try{const l=JSON.parse(localStorage.getItem('asduc-leitura'))||{};if(l.letra>1)h.dataset.letra=l.letra;if(l.contraste)h.dataset.contraste=''}catch{}}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="leitura" role="region" aria-label="Acessibilidade">
+ <button type="button" id="l-menor">Letra menor</button><button type="button" id="l-maior">Letra maior</button><button type="button" id="l-contraste" aria-pressed="false">Alto contraste</button>
+ <span class="oculto" id="l-status" role="status"></span>
+</div>
 <header>
  <div class="bar">
   <a class="brand" href="index.html"><img src="img/selo-180.png" alt="" width="52" height="52"><span><b>ASDUC</b><small>Educadores Sociais de Goiânia</small></span></a>
@@ -37,8 +42,8 @@
   </nav>
  </div>
 </header>
-<a class="faixa" href="abaixo-assinado.html"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span><span class="ir">Assinar</span></a>
-<main id="conteudo">
+<aside aria-label="Campanha"><a class="faixa" href="abaixo-assinado.html"><span>Abaixo-assinado: assine pela <b>mudança de enquadramento</b></span><span class="ir">Assinar</span></a></aside>
+<main id="conteudo" tabindex="-1">
 <section class="pagehead green">
  <div class="wrap">
   <div>
@@ -49,7 +54,7 @@
 </section>
 <section class="band" id="contato">
  <div class="wrap canais">
-  <ul class="chan">
+  <ul role="list" class="chan">
     <li><a href="https://wa.me/556299298646">WhatsApp <span>(62) 9929-8646</span></a></li>
     <li><a href="mailto:asducgo@gmail.com">E-mail <span>asducgo@gmail.com</span></a></li>
     <li><a href="https://www.instagram.com/asducgo/">Instagram <span>@asducgo</span></a></li>
@@ -93,7 +98,7 @@
   </div>
  </div>
 </footer>
-<div class="mbar"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></div>
-<script src="assets/app.js?v=b53096a0"></script>
+<nav class="mbar" aria-label="Atalhos"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></nav>
+<script src="assets/app.js?v=1bf80f52"></script>
 </body>
 </html>
