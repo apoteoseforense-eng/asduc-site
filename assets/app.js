@@ -172,6 +172,11 @@
       $('f-status').textContent = '';
       if (!r.ok) { $('f-erro').textContent = r.erro; return; }
       if (r.espera) $('f-aviso').textContent = 'Recebemos muitas assinaturas hoje, e o seu e-mail de confirmação pode chegar só amanhã. A sua assinatura entra na conta depois que você tocar no link dele.';
+      $('f-zap').hidden = !r.codigo;
+      if (r.codigo) {
+        const nome = $('f-nome').value.replace(/\s+/g, ' ').trim();
+        $('f-zap-link').href = 'https://wa.me/556299298646?text=' + encodeURIComponent(`Olá, ASDUC! Quero confirmar a minha assinatura no abaixo-assinado.\nNome: ${nome}\nCódigo: ${r.codigo}`);
+      }
       form.hidden = true;
       $('f-ok').hidden = false;
       $('f-ok').focus();

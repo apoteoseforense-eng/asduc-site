@@ -16,7 +16,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=05d7ebd6">
+<link rel="stylesheet" href="assets/style.css?v=b7ceaa6d">
 <script>{const h=document.documentElement;h.classList.add('js');try{const l=JSON.parse(localStorage.getItem('asduc-leitura'))||{};if(l.letra>1)h.dataset.letra=l.letra;if(l.contraste)h.dataset.contraste=''}catch{}}</script>
 </head>
 <body>
@@ -141,7 +141,12 @@
    <div class="sim" id="f-ok" tabindex="-1" role="group" aria-labelledby="f-ok-t" aria-describedby="f-aviso" hidden>
     <h2 id="f-ok-t">Falta só confirmar</h2>
     <p id="f-aviso">Abra o seu e-mail, toque no link da ASDUC Goiânia e confirme. Com isso, a sua assinatura está valendo, e você não precisa fazer mais nada. Se não achar o e-mail, olhe a caixa de spam.</p>
-    <a class="btn wa" href="https://wa.me/?text=Apoie%20a%20mudan%C3%A7a%20de%20enquadramento%20dos%20Educadores%20Sociais%20de%20Goi%C3%A2nia%3A%20https%3A%2F%2Fwww.asduc.com.br%2Fabaixo-assinado.html">Mandar para um colega</a>
+    <!-- Só aparece quando a coleta devolve o código da assinatura. -->
+    <div id="f-zap" hidden>
+     <p>Não achou o e-mail ou a sua caixa está cheia? Confirme pelo WhatsApp. O botão abre uma mensagem pronta para a ASDUC. Envie sem mudar o código, e nós confirmamos a sua assinatura.</p>
+     <a class="btn wa" id="f-zap-link" href="https://wa.me/556299298646">Confirmar pelo WhatsApp</a>
+    </div>
+    <a class="btn claro" href="https://wa.me/?text=Apoie%20a%20mudan%C3%A7a%20de%20enquadramento%20dos%20Educadores%20Sociais%20de%20Goi%C3%A2nia%3A%20https%3A%2F%2Fwww.asduc.com.br%2Fabaixo-assinado.html">Mandar para um colega</a>
    </div>
   </div>
  </div>
@@ -154,6 +159,7 @@
    <li>Usamos esses dados só para conferir as assinaturas e entregar o pedido à Prefeitura. O e-mail e o celular não vão na lista entregue.</li>
    <li>Os dados ficam no Google Drive da pessoa responsável pela campanha, não na conta oficial da ASDUC. A ASDUC responde pelo uso deles.</li>
    <li>Os e-mails são enviados pelo Brevo, empresa com servidores na União Europeia. Ela recebe só o seu nome, o seu e-mail e o texto da mensagem, com o link para confirmar.</li>
+   <li>Se você confirmar pelo WhatsApp, a ASDUC recebe o seu número e a mensagem com o seu nome e o código, e usa isso só para confirmar a sua assinatura.</li>
    <li>Se você não confirmar, mandamos até três lembretes por e-mail. Sem a confirmação, apagamos tudo em 15 dias.</li>
    <li>Nenhum nome, e-mail, celular ou CPF aparece neste site.</li>
    <li>A ASDUC nunca pede a sua senha do gov.br.</li>
@@ -185,6 +191,6 @@
  </div>
 </footer>
 <nav class="mbar" aria-label="Atalhos"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></nav>
-<script src="assets/app.js?v=1bf80f52"></script>
+<script src="assets/app.js?v=ef946e91"></script>
 </body>
 </html>
