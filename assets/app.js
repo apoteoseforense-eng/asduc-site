@@ -148,6 +148,27 @@
     for (const id in falta) {
       $('f-' + id).addEventListener('input', () => { if ($('f-' + id).hasAttribute('aria-invalid')) conferir(id); });
     }
+    // O botão do Google só é carregado depois que a pessoa assina. Se não carregar, fica a confirmação por e-mail.
+    const botaoGoogle = () => {
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client?hl=pt-BR';
+      s.onload = () => {
+        google.accounts.id.initialize({ client_id: form.dataset.google, callback: confirmarGoogle });
+        google.accounts.id.renderButton($('f-google-botao'), { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', locale: 'pt-BR', width: 280 });
+        $('f-google').hidden = false;
+      };
+      document.head.append(s);
+    };
+    const confirmarGoogle = async ({ credential }) => {
+      $('f-google-erro').textContent = 'Confirmando...';
+      const r = await fetch(coleta, { method: 'POST', body: JSON.stringify({ google: credential, nome: $('f-nome').value, email: $('f-email').value }) })
+        .then((x) => x.json()).catch(() => ({ ok: false, erro: 'Não deu certo agora. Tente de novo ou confirme pelo e-mail.' }));
+      if (!r.ok) { $('f-google-erro').textContent = r.erro; return; }
+      $('f-google').hidden = true;
+      $('f-ok-t').textContent = 'Pronto, a sua assinatura está valendo';
+      $('f-aviso').textContent = 'Obrigado por apoiar os Educadores Sociais de Goiânia. Você não precisa fazer mais nada, nem abrir o e-mail que enviamos.';
+      $('f-ok').focus();
+    };
     let enviando = false;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -172,11 +193,7 @@
       $('f-status').textContent = '';
       if (!r.ok) { $('f-erro').textContent = r.erro; return; }
       if (r.espera) $('f-aviso').textContent = 'Recebemos muitas assinaturas hoje, e o seu e-mail de confirmação pode chegar só amanhã. A sua assinatura entra na conta depois que você tocar no link dele.';
-      $('f-zap').hidden = !r.codigo;
-      if (r.codigo) {
-        const nome = $('f-nome').value.replace(/\s+/g, ' ').trim();
-        $('f-zap-link').href = 'https://wa.me/556299298646?text=' + encodeURIComponent(`Olá, ASDUC! Quero confirmar a minha assinatura no abaixo-assinado.\nNome: ${nome}\nCódigo: ${r.codigo}`);
-      }
+      if (form.dataset.google) botaoGoogle();
       form.hidden = true;
       $('f-ok').hidden = false;
       $('f-ok').focus();

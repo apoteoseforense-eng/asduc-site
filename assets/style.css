@@ -325,7 +325,8 @@ button.btn{font-family:inherit;cursor:pointer}
 .lado .integra p{text-align:left}
 .integra h3{font-size:1.125rem;margin-bottom:12px}
 #f-ok p{margin-bottom:24px}
-#f-zap{margin-bottom:24px}
+#f-google-botao{min-height:44px;margin-bottom:16px;color-scheme:light}
+#f-google-erro:empty{display:none}
 
 
 /* Texto corrido justificado. A hifenização (pt-BR) evita buracos entre as palavras em telas estreitas. */
