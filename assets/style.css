@@ -344,6 +344,11 @@ button.btn{font-family:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .pautas .fonte{margin:16px 0 0;font-size:1rem}
 
+/* mensagem de Ano Novo, logo abaixo do abaixo-assinado */
+.anonovo{background:var(--yellow);padding:24px var(--margem)}
+.anonovo .wrap{display:flex;flex-wrap:wrap;gap:4px clamp(24px,4vw,56px);align-items:center}
+.anonovo p{flex:1 1 20rem;max-width:64ch;margin:0;font-size:1.125rem;line-height:1.5}
+
 /* Acessibilidade: letra e contraste escolhidos nos botões do topo (atributos em <html>, ver assets/app.js). */
 .leitura{display:none}
 .js .leitura{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 4px;padding:0 var(--margem);max-width:calc(1240px + 2*var(--margem));margin:0 auto}
@@ -381,7 +386,7 @@ html[data-contraste] body :is(.btn,#menu,.leitura button,.faixa .ir):hover,html[
 html[data-contraste] body :is(input,select){border:2px solid #fff!important}
 html[data-contraste] ::placeholder{color:#fff!important;opacity:.8}
 html[data-contraste] :is(.sim,.integra){border:2px solid #fff}
-html[data-contraste] :is(footer,.band,.pagehead,.atalhos,.campanha,.faixa){border-top:1px solid #fff}
+html[data-contraste] :is(footer,.band,.pagehead,.atalhos,.campanha,.anonovo,.faixa){border-top:1px solid #fff}
 html[data-contraste] .cmp div::after{background:#ff0}
 html[data-contraste] body [aria-invalid=true]{border-color:#ff0!important;outline-color:#ff0}
 html[data-contraste] body :focus-visible{outline:3px solid #0ff}
