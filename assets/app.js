@@ -148,17 +148,35 @@
     for (const id in falta) {
       $('f-' + id).addEventListener('input', () => { if ($('f-' + id).hasAttribute('aria-invalid')) conferir(id); });
     }
-    // O botão do Google só é carregado depois que a pessoa assina. Se não carregar, fica a confirmação por e-mail.
-    const botaoGoogle = () => {
+    // O arquivo do Google só é carregado quando o formulário está perto da tela. Se não carregar, fica a confirmação por e-mail.
+    let credencial = '';
+    const entrarGoogle = ({ credential }) => {
+      if (form.hidden) return confirmarGoogle({ credential });
+      let conta;
+      try { conta = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))); } catch { return; }
+      credencial = credential;
+      if (!$('f-nome').value.trim()) $('f-nome').value = conta.name || '';
+      $('f-email').value = conta.email;
+      for (const id of ['nome', 'email']) if ($('f-' + id).hasAttribute('aria-invalid')) conferir(id);
+      $('f-entrar-ok').textContent = `Conta escolhida: ${conta.email}. Confira o seu nome completo, preencha o resto e toque em Assinar.`;
+      $('f-depois').textContent = 'Com a conta Google, a sua assinatura é confirmada assim que você tocar em Assinar.';
+    };
+    const carregarGoogle = () => {
       const s = document.createElement('script');
       s.src = 'https://accounts.google.com/gsi/client?hl=pt-BR';
       s.onload = () => {
-        google.accounts.id.initialize({ client_id: form.dataset.google, callback: confirmarGoogle });
-        google.accounts.id.renderButton($('f-google-botao'), { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', locale: 'pt-BR', width: 280 });
-        $('f-google').hidden = false;
+        google.accounts.id.initialize({ client_id: form.dataset.google, callback: entrarGoogle });
+        for (const id of ['f-entrar', 'f-google']) {
+          google.accounts.id.renderButton($(id + '-botao'), { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', locale: 'pt-BR', width: 280 });
+          $(id).hidden = false;
+        }
       };
       document.head.append(s);
     };
+    if (form.dataset.google) {
+      const perto = new IntersectionObserver((v) => { if (v.some((x) => x.isIntersecting)) { perto.disconnect(); carregarGoogle(); } }, { rootMargin: '800px' });
+      perto.observe(form);
+    }
     const confirmarGoogle = async ({ credential }) => {
       $('f-google-erro').textContent = 'Confirmando...';
       const r = await fetch(coleta, { method: 'POST', body: JSON.stringify({ google: credential, nome: $('f-nome').value, email: $('f-email').value }) })
@@ -193,10 +211,10 @@
       $('f-status').textContent = '';
       if (!r.ok) { $('f-erro').textContent = r.erro; return; }
       if (r.espera) $('f-aviso').textContent = 'Recebemos muitas assinaturas hoje, e o seu e-mail de confirmação pode chegar só amanhã. A sua assinatura entra na conta depois que você tocar no link dele.';
-      if (form.dataset.google) botaoGoogle();
       form.hidden = true;
       $('f-ok').hidden = false;
       $('f-ok').focus();
+      if (credencial) confirmarGoogle({ credential: credencial });
     });
   }
 }

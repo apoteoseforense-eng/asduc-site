@@ -78,6 +78,13 @@
    <form class="sim" id="f-assina" data-coleta="https://script.google.com/macros/s/AKfycbx1cy5guC1tYUf8-6jUB3XpsOBKm5qTPcXMFWIxW4rsrKEXz0027syLhXmdkXiaHZqr/exec" data-google="274121606644-dajnoq37l4nrng5bdmr6bqqvk70fd6cb.apps.googleusercontent.com" aria-labelledby="f-t">
     <h2 id="f-t">Sua assinatura</h2>
     <p id="f-total" hidden></p>
+    <!-- Só aparece com o ID do cliente do Google em data-google e com o arquivo do Google carregado. -->
+    <div id="f-entrar" hidden>
+     <p>Comece pela sua conta Google: preenchemos o nome e o e-mail, e a assinatura já sai confirmada.</p>
+     <div class="g-botao" id="f-entrar-botao"></div>
+     <p id="f-entrar-ok" role="status"></p>
+     <p>Se preferir, preencha você mesmo e confirme depois pelo e-mail.</p>
+    </div>
     <p class="mute" id="f-obrig">Só o celular é opcional. Os outros campos são obrigatórios.</p>
     <div class="campos">
      <div class="cheio"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="erro" id="e-nome"></p></div>
@@ -91,14 +98,13 @@
     <button class="btn claro" type="submit">Assinar</button>
     <p id="f-erro" role="alert"></p>
     <p class="oculto" id="f-status" role="status"></p>
-    <p class="mute">Depois, abra o e-mail que vamos enviar e confirme. Com isso, a sua assinatura está valendo.</p>
+    <p class="mute" id="f-depois">Depois, abra o e-mail que vamos enviar e confirme. Com isso, a sua assinatura está valendo.</p>
    </form>
    <div class="sim" id="f-ok" tabindex="-1" role="group" aria-labelledby="f-ok-t" aria-describedby="f-aviso" hidden>
     <h2 id="f-ok-t">Falta só confirmar</h2>
-    <!-- Só aparece com o ID do cliente do Google em data-google. -->
     <div id="f-google" hidden>
      <p>Tem conta Google? Toque no botão e escolha a sua conta. A assinatura é confirmada na hora, mesmo que você tenha usado outro e-mail, como Hotmail.</p>
-     <div id="f-google-botao"></div>
+     <div class="g-botao" id="f-google-botao"></div>
      <p id="f-google-erro" role="alert"></p>
      <p><b>Não usa o Google ou o botão não abriu?</b> Confirme pelo e-mail.</p>
     </div>
@@ -116,7 +122,7 @@
    <li>Usamos esses dados só para conferir as assinaturas e entregar o pedido à Prefeitura. O e-mail e o celular não vão na lista entregue.</li>
    <li>Os dados ficam no Google Drive da pessoa responsável pela campanha, não na conta oficial da ASDUC. A ASDUC responde pelo uso deles.</li>
    <li>Os e-mails são enviados pelo Brevo, empresa com servidores na União Europeia. Ela recebe só o seu nome, o seu e-mail e o texto da mensagem, com o link para confirmar.</li>
-   <li>Se você confirmar com a conta Google, o Google nos informa o seu nome, a sua foto e o seu e-mail. Usamos só o e-mail, para confirmar a assinatura. Não temos acesso à sua senha nem às suas mensagens.</li>
+   <li>Se você confirmar com a conta Google, o Google nos informa o seu nome, a sua foto e o seu e-mail. Usamos só o nome e o e-mail, para preencher e confirmar a assinatura. Não temos acesso à sua senha nem às suas mensagens.</li>
    <li>Se você não confirmar, mandamos até três lembretes por e-mail. Sem a confirmação, apagamos tudo em 15 dias.</li>
    <li>Nenhum nome, e-mail, celular ou CPF aparece neste site.</li>
    <li>A ASDUC nunca pede a sua senha do gov.br.</li>

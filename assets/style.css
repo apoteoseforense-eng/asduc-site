@@ -325,8 +325,10 @@ button.btn{font-family:inherit;cursor:pointer}
 .lado .integra p{text-align:left}
 .integra h3{font-size:1.125rem;margin-bottom:12px}
 #f-ok p{margin-bottom:24px}
-#f-google-botao{min-height:44px;margin-bottom:16px;color-scheme:light}
-#f-google-erro:empty{display:none}
+.g-botao{min-height:44px;margin-bottom:16px;color-scheme:light}
+#f-google-erro:empty,#f-entrar-ok:empty{display:none}
+#f-entrar{margin-bottom:24px;padding-bottom:4px;border-bottom:1px solid var(--mute-inv)}
+#f-entrar-ok{font-weight:700;color:var(--yellow);overflow-wrap:anywhere}
 
 
 /* Texto corrido justificado. A hifenização (pt-BR) evita buracos entre as palavras em telas estreitas. */
