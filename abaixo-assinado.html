@@ -16,7 +16,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=05d7ebd6">
+<link rel="stylesheet" href="assets/style.css?v=bbae4b29">
 <script>{const h=document.documentElement;h.classList.add('js');try{const l=JSON.parse(localStorage.getItem('asduc-leitura'))||{};if(l.letra>1)h.dataset.letra=l.letra;if(l.contraste)h.dataset.contraste=''}catch{}}</script>
 </head>
 <body>
@@ -120,7 +120,7 @@
   </div>
   <div>
    <!-- data-coleta: endereço do Apps Script da coleta (termina em /exec). Vazio = demonstração. -->
-   <form class="sim" id="f-assina" data-coleta="https://script.google.com/macros/s/AKfycbx1cy5guC1tYUf8-6jUB3XpsOBKm5qTPcXMFWIxW4rsrKEXz0027syLhXmdkXiaHZqr/exec" aria-labelledby="f-t">
+   <form class="sim" id="f-assina" data-coleta="https://script.google.com/macros/s/AKfycbx1cy5guC1tYUf8-6jUB3XpsOBKm5qTPcXMFWIxW4rsrKEXz0027syLhXmdkXiaHZqr/exec" data-google="274121606644-dajnoq37l4nrng5bdmr6bqqvk70fd6cb.apps.googleusercontent.com" aria-labelledby="f-t">
     <h2 id="f-t">Sua assinatura</h2>
     <p id="f-total" hidden></p>
     <p class="mute" id="f-obrig">Só o celular é opcional. Os outros campos são obrigatórios.</p>
@@ -140,6 +140,13 @@
    </form>
    <div class="sim" id="f-ok" tabindex="-1" role="group" aria-labelledby="f-ok-t" aria-describedby="f-aviso" hidden>
     <h2 id="f-ok-t">Falta só confirmar</h2>
+    <!-- Só aparece com o ID do cliente do Google em data-google. -->
+    <div id="f-google" hidden>
+     <p>Tem conta Google? Toque no botão e escolha a sua conta. A assinatura é confirmada na hora, mesmo que você tenha usado outro e-mail, como Hotmail.</p>
+     <div id="f-google-botao"></div>
+     <p id="f-google-erro" role="alert"></p>
+     <p><b>Não usa o Google ou o botão não abriu?</b> Confirme pelo e-mail.</p>
+    </div>
     <p id="f-aviso">Abra o seu e-mail, toque no link da ASDUC Goiânia e confirme. Com isso, a sua assinatura está valendo, e você não precisa fazer mais nada. Se não achar o e-mail, olhe a caixa de spam.</p>
     <a class="btn wa" href="https://wa.me/?text=Apoie%20a%20mudan%C3%A7a%20de%20enquadramento%20dos%20Educadores%20Sociais%20de%20Goi%C3%A2nia%3A%20https%3A%2F%2Fwww.asduc.com.br%2Fabaixo-assinado.html">Mandar para um colega</a>
    </div>
@@ -154,6 +161,7 @@
    <li>Usamos esses dados só para conferir as assinaturas e entregar o pedido à Prefeitura. O e-mail e o celular não vão na lista entregue.</li>
    <li>Os dados ficam no Google Drive da pessoa responsável pela campanha, não na conta oficial da ASDUC. A ASDUC responde pelo uso deles.</li>
    <li>Os e-mails são enviados pelo Brevo, empresa com servidores na União Europeia. Ela recebe só o seu nome, o seu e-mail e o texto da mensagem, com o link para confirmar.</li>
+   <li>Se você confirmar com a conta Google, o Google nos informa o seu nome, a sua foto e o seu e-mail. Usamos só o e-mail, para confirmar a assinatura. Não temos acesso à sua senha nem às suas mensagens.</li>
    <li>Se você não confirmar, mandamos até três lembretes por e-mail. Sem a confirmação, apagamos tudo em 15 dias.</li>
    <li>Nenhum nome, e-mail, celular ou CPF aparece neste site.</li>
    <li>A ASDUC nunca pede a sua senha do gov.br.</li>
@@ -185,6 +193,6 @@
  </div>
 </footer>
 <nav class="mbar" aria-label="Atalhos"><a class="btn assine" href="abaixo-assinado.html#assinar">Assinar</a><a class="btn wa" href="https://wa.me/556299298646">WhatsApp</a><a class="btn dark" href="https://docs.google.com/forms/d/10dglTHTAlUWdlvVDbRGPwRodSD9vvQQvrGPmCv8ETL0/viewform">Filie-se</a></nav>
-<script src="assets/app.js?v=1bf80f52"></script>
+<script src="assets/app.js?v=9dd3fdd1"></script>
 </body>
 </html>
