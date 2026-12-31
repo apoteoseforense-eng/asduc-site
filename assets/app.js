@@ -136,7 +136,7 @@
     const falta = {
       nome: () => 'Escreva o seu nome completo.',
       email: (c) => c.value.trim() ? 'Confira o e-mail. Exemplo: nome@gmail.com' : 'Escreva o seu e-mail.',
-      vinculo: () => 'Escolha se você é Educador Social ou familiar.',
+      vinculo: () => 'Escolha se você é Educador Social, familiar ou amigo.',
       aceite: () => 'Marque esta caixa para assinar.',
     };
     const conferir = (id) => {
@@ -145,6 +145,9 @@
       if (certo) campo.removeAttribute('aria-invalid'); else campo.setAttribute('aria-invalid', 'true');
       return certo;
     };
+    $('f-vinculo').addEventListener('change', (e) => {
+      $('f-amigo').textContent = /^Amigo/.test(e.target.value) ? 'Como amigo, você declara apoio ao pedido dos Educadores Sociais e familiares.' : '';
+    });
     for (const id in falta) {
       $('f-' + id).addEventListener('input', () => { if ($('f-' + id).hasAttribute('aria-invalid')) conferir(id); });
     }
