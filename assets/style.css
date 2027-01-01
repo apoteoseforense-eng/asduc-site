@@ -280,6 +280,11 @@ footer{background:var(--ink);color:var(--paper)}
 .abaixo{padding-top:0;padding-bottom:0}
 .abaixo .wrap>div{padding:clamp(40px,5vw,72px) 0}
 .abaixo h1{font-size:clamp(38px,5.6vw,76px);line-height:1.27;max-width:22ch}
+.contagem{margin:20px 0 0;font-size:1.25rem;font-weight:700}
+.abaixo .wrap:has(.foto){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.abaixo .wrap>.foto{padding:clamp(32px,4vw,56px) 0}
+.foto img{display:block;width:100%;height:auto}
+@media(max-width:53.75em){.abaixo .wrap:has(.foto){grid-template-columns:minmax(0,1fr)}.abaixo .wrap>.foto{padding:0;margin:0 calc(-1*var(--margem))}}
 .folha{align-self:stretch;position:relative;overflow:hidden;min-height:0;background:var(--paper);margin-top:clamp(32px,4vw,56px)}
 .folha img{position:absolute;inset:0 0 auto;width:100%;height:auto}
 @media(max-width:53.75em){:is(.campanha,.abaixo) .wrap{grid-template-columns:minmax(0,1fr)}.folha{height:clamp(240px,60vw,420px);margin:0 clamp(0px,8vw,80px)}.campanha .wrap>div,.abaixo .wrap>div{padding:32px 0 36px}}

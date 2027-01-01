@@ -102,7 +102,7 @@ def layout(arquivo, titulo, desc, conteudo, root="", ativo=None, scripts=True):
 <meta property="og:site_name" content="ASDUC Goiânia">
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}img/selo-asduc.png">
+<meta property="og:image" content="{SITE}img/{"compartilhar-abaixo-assinado.jpg" if arquivo == ASSINE else "selo-asduc.png"}">
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{root}img/favicon.png">
