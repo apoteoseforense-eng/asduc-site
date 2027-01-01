@@ -130,6 +130,8 @@
       if (!(total >= 50)) return; // com poucas assinaturas, o número não aparece
       $('f-total').textContent = `${total.toLocaleString('pt-BR')} pessoas já assinaram`;
       $('f-total').hidden = false;
+      $('t-total').textContent = $('f-total').textContent;
+      $('t-total').hidden = false;
     }).catch(() => {});
     // Erros escritos ao lado de cada campo e lidos pelo leitor de tela, no lugar do balão do navegador, que some.
     form.noValidate = true;
