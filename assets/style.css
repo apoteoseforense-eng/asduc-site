@@ -271,23 +271,18 @@ footer{background:var(--ink);color:var(--paper)}
  body{padding-bottom:76px}
 }
 
-/* abaixo-assinado: o próprio pedido, em papel, sobe do pé da faixa verde */
+/* abaixo-assinado: no Início e na página própria, texto ao lado da imagem */
 .campanha{background:var(--green-escuro);color:var(--paper);padding:0 var(--margem)}
-:is(.campanha,.abaixo) .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,32vw,420px);gap:0 clamp(32px,5vw,72px);align-items:center}
+:is(.campanha,.abaixo) .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,5vw,72px);align-items:center}
 .campanha .wrap>div{padding:clamp(40px,5vw,72px) 0}
-.campanha h1{font-size:clamp(46px,8.2vw,112px);line-height:1.27}
 .campanha .lead{max-width:44ch;margin:12px 0 0}
 .abaixo{padding-top:0;padding-bottom:0}
 .abaixo .wrap>div{padding:clamp(40px,5vw,72px) 0}
-.abaixo h1{font-size:clamp(38px,5.6vw,76px);line-height:1.27;max-width:22ch}
+:is(.campanha,.abaixo) h1{font-size:clamp(38px,5.6vw,76px);line-height:1.27;max-width:22ch}
 .contagem{margin:20px 0 0;font-size:1.25rem;font-weight:700}
-.abaixo .wrap:has(.foto){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.abaixo .wrap>.foto{padding:clamp(32px,4vw,56px) 0}
+:is(.campanha,.abaixo) .wrap>.foto{padding:clamp(32px,4vw,56px) 0}
 .foto img{display:block;width:100%;height:auto}
-@media(max-width:53.75em){.abaixo .wrap:has(.foto){grid-template-columns:minmax(0,1fr)}.abaixo .wrap>.foto{padding:0;margin:0 calc(-1*var(--margem))}}
-.folha{align-self:stretch;position:relative;overflow:hidden;min-height:0;background:var(--paper);margin-top:clamp(32px,4vw,56px)}
-.folha img{position:absolute;inset:0 0 auto;width:100%;height:auto}
-@media(max-width:53.75em){:is(.campanha,.abaixo) .wrap{grid-template-columns:minmax(0,1fr)}.folha{height:clamp(240px,60vw,420px);margin:0 clamp(0px,8vw,80px)}.campanha .wrap>div,.abaixo .wrap>div{padding:32px 0 36px}}
+@media(max-width:53.75em){:is(.campanha,.abaixo) .wrap{grid-template-columns:minmax(0,1fr)}:is(.campanha,.abaixo) .wrap>div{padding:32px 0 36px}:is(.campanha,.abaixo) .wrap>.foto{padding:0;margin:0 calc(-1*var(--margem))}}
 @media(max-width:30em){.campanha .btn,.abaixo .btn{width:100%}}
 .btn.grande{min-height:64px;padding:0 36px;font-size:1.25rem}
 .btn.assine{background:var(--green-escuro);border-color:var(--green-escuro);color:var(--paper)}
