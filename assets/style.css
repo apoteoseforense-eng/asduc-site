@@ -345,9 +345,11 @@ button.btn{font-family:inherit;cursor:pointer}
 .pautas .fonte{margin:16px 0 0;font-size:1rem}
 
 /* mensagem de Ano Novo, logo abaixo do abaixo-assinado */
-.anonovo{background:var(--yellow);padding:24px var(--margem)}
-.anonovo .wrap{display:flex;flex-wrap:wrap;gap:4px clamp(24px,4vw,56px);align-items:center}
-.anonovo p{flex:1 1 20rem;max-width:64ch;margin:0;font-size:1.125rem;line-height:1.5}
+.anonovo{background:var(--yellow);padding:clamp(28px,4vw,48px) var(--margem)}
+.anonovo .wrap{display:flex;flex-wrap:wrap;gap:24px clamp(28px,5vw,72px);align-items:center}
+.anonovo img{width:min(100%,320px);height:auto}
+.anonovo .wrap>div{flex:1 1 17rem;min-width:0}
+.anonovo p{max-width:50ch;margin:8px 0 20px;font-size:1.125rem;line-height:1.5}
 
 /* Acessibilidade: letra e contraste escolhidos nos botões do topo (atributos em <html>, ver assets/app.js). */
 .leitura{display:none}
